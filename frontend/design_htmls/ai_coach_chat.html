@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Coach Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#a9acae",
+                      "outline-variant": "#3d4a3d",
+                      "on-primary-fixed-variant": "#005321",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-container": "#3d4042",
+                      "outline": "#869585",
+                      "on-secondary": "#002e6a",
+                      "surface-bright": "#2c3a4c",
+                      "on-tertiary-fixed": "#191c1e",
+                      "inverse-primary": "#006e2f",
+                      "surface-container-highest": "#273647",
+                      "on-secondary-container": "#e6ecff",
+                      "on-secondary-fixed": "#001a42",
+                      "secondary-fixed": "#d8e2ff",
+                      "secondary-container": "#0566d9",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#004395",
+                      "inverse-surface": "#d4e4fa",
+                      "on-surface": "#d4e4fa",
+                      "on-background": "#d4e4fa",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "inverse-on-surface": "#233143",
+                      "surface-container-high": "#1c2b3c",
+                      "surface-variant": "#273647",
+                      "surface-dim": "#051424",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "primary-container": "#22c55e",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-low": "#0d1c2d",
+                      "surface-container-lowest": "#010f1f",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "primary-fixed": "#6bff8f",
+                      "background": "#051424",
+                      "secondary": "#adc6ff",
+                      "tertiary": "#c5c7c9",
+                      "surface-tint": "#4ae176",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-primary-container": "#004b1e",
+                      "on-tertiary": "#2d3133",
+                      "surface-container": "#122131",
+                      "primary": "#4be277",
+                      "on-primary": "#003915",
+                      "surface": "#051424",
+                      "on-surface-variant": "#bccbb9",
+                      "on-primary-fixed": "#002109",
+                      "tertiary-fixed-dim": "#c4c7c9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "stack-lg": "24px",
+                      "stack-sm": "8px",
+                      "safe-area-bottom": "34px",
+                      "gutter": "16px",
+                      "screen-padding": "20px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "section-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "title-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-xs": [
+                              "Hanken Grotesk"
+                      ],
+                      "hero-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "section-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-xs": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "hero-lg": [
+                              "34px",
+                              {
+                                      "lineHeight": "42px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "15px",
+                              {
+                                      "lineHeight": "22px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          body {
+              font-family: 'Hanken Grotesk', sans-serif;
+              -webkit-font-smoothing: antialiased;
+          }
+          .glass-panel {
+              background: rgba(255, 255, 255, 0.05);
+              backdrop-filter: blur(12px);
+              -webkit-backdrop-filter: blur(12px);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+          }
+          .hide-scrollbar::-webkit-scrollbar {
+              display: none;
+          }
+          .hide-scrollbar {
+              -ms-overflow-style: none;
+              scrollbar-width: none;
+          }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background h-screen flex flex-col overflow-hidden">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-screen-padding h-16 w-full z-40 bg-surface/80 backdrop-blur-xl border-b border-white/10 flex-shrink-0">
+<button class="text-primary hover:opacity-80 scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+<div class="relative w-8 h-8 rounded-full overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D avatar of an AI fitness coach, sleek dark mode glass aesthetic with glowing green accents, sharp high-contrast lighting, conveying intelligence and motivation, set against a deep obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVEHwExXCXRUaxwkirsQi-4MmadFV6Foesq1YY9MaHB1PKJ68c0dmqw5N_eNWZfBEOKj3A_ZNeDxJ2IkToQqurQn_64x8Ik-ixOFI6Rdbm0ZCpiJW9WJTb1X9s09dOh5r1B2ByUKdhFUK_3c1MPajUE0BUuDJN9IcxoVvf1wVuz8v28OPyJYLj9P_sE0gcW-kNYUseEp0v8DtHWFn1QZiLvwIpYwZ2koGBxoSHN4YT5-JHsfR4zi_I3wkgF4aHho7lbhXPpeZczhq9"/>
+<div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-primary-container rounded-full border border-surface"></div>
+</div>
+<h1 class="font-title-md text-title-md text-on-surface">FitCore AI</h1>
+</div>
+<button class="text-primary hover:opacity-80 scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Chat Canvas -->
+<main class="flex-1 overflow-y-auto px-screen-padding py-stack-lg flex flex-col gap-stack-lg hide-scrollbar">
+<!-- AI Message - Text -->
+<div class="flex items-end gap-3 w-4/5 self-start">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D avatar of an AI fitness coach, sleek dark mode glass aesthetic with glowing green accents, sharp high-contrast lighting, conveying intelligence and motivation, set against a deep obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGeLQL99ejtMgjsGptppZ9jvUA5ftirXdCEvjj04yrC95StFJhaMPoi53xUdGBFxT7uIUa9Cj49rhBvUF5r0-qYYjFRkRH9EFnltwuHussnsMjQvFvSxjcSbXaD0-yw4FKXgdBzusSpPWedUBVkUnCbMLU5IG8yuAA9fUw28liuKWdTvSn-c8YmNuNNrbiFnShKQ7gTDUhz5YRBHqYXZ_Ajs7A5iv9-xt8XcDcEtFaXl_5CWuSzedhBWeoqH-JIyCEjPkLcBZ4Usqi"/>
+</div>
+<div class="glass-panel p-4 rounded-2xl rounded-bl-none">
+<p class="font-body-md text-body-md text-on-surface">Good morning! Ready to crush today's upper body focus? I've analyzed your recovery from yesterday.</p>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-end gap-3 w-4/5 self-end justify-end">
+<div class="bg-primary-container p-4 rounded-2xl rounded-br-none text-on-primary-container shadow-[0_4px_16px_rgba(34,197,94,0.2)]">
+<p class="font-body-md text-body-md">Yeah, feeling good. Should we adjust the macros?</p>
+</div>
+</div>
+<!-- AI Message - Workout Card -->
+<div class="flex items-end gap-3 w-11/12 self-start">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D avatar of an AI fitness coach, sleek dark mode glass aesthetic with glowing green accents, sharp high-contrast lighting, conveying intelligence and motivation, set against a deep obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQcWxwCzFtWRS-SL7-GrbdcMXnFhTFPGmB3SbOGtki56DHdd1ofV1u_g2lUyK-gGv0JkjsZeJINdJAYydGbbIcYsLfdEN7aMoz3zgBs8FYbrP6T9R_2-ip9fKcgvxbxXgJFs65ZrvYiXh8MNh4njDv0OIOc5jypoToQkBcLHitOLsLWlHj5OhYPgS1PlndpmtleIuy7ncZ9b4za6bpUJvgBVQkcNgkXTi1dPxYCoDh06HXlMEbIN6_PBw88EUUlrKwSo6j28DlQgNR"/>
+</div>
+<div class="glass-panel p-5 rounded-2xl rounded-bl-none w-full">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary" data-icon="fitness_center">fitness_center</span>
+<h3 class="font-section-sm text-section-sm text-primary">Suggested Workout</h3>
+</div>
+<div class="bg-surface-container-high rounded-lg p-3 mb-3 border border-white/5">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-xs text-label-xs text-tertiary-container">Primary Focus</span>
+<span class="font-label-xs text-label-xs text-primary-fixed">Hypertrophy</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md font-medium text-on-surface">Upper Body Power</span>
+<span class="font-body-md text-body-md text-outline">45 min</span>
+</div>
+</div>
+<button class="w-full bg-white/5 hover:bg-white/10 text-on-surface font-body-md text-body-md py-2.5 rounded-lg border border-white/10 transition-colors">
+                    View Full Routine
+                </button>
+</div>
+</div>
+<!-- AI Message - Macro Table -->
+<div class="flex items-end gap-3 w-11/12 self-start">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D avatar of an AI fitness coach, sleek dark mode glass aesthetic with glowing green accents, sharp high-contrast lighting, conveying intelligence and motivation, set against a deep obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEiZrGI19XMUrMhiOkRYicAs2TS6NBhuBPjmEZ-ZhsjCzj63Q-dYnu5g-sJH9_tRbzXFVOZIXi9iktrcKMqKAVyuTmPo6IQ3-AF0_7v0-NL9Zsrhco1q28VUTIPPP_CRzQuF4yz8YdCoyFF9GiLpMrT8DgyZ_KptvBVbDerzzw8IqO-QEWI8PcTkshdZ6umAmjLehY1JqUmfWeOvH80VysVsK6018d7SgybFZtTg4zpAEV1JP38ii6fijRjNCggGLreNhEhUXJlyPR"/>
+</div>
+<div class="glass-panel p-5 rounded-2xl rounded-bl-none w-full">
+<p class="font-body-md text-body-md text-on-surface mb-4">I've adjusted your macros for today's intensity. Aim for these targets:</p>
+<div class="grid grid-cols-3 gap-2">
+<div class="bg-surface-container-high p-3 rounded-lg flex flex-col items-center border border-white/5">
+<span class="font-label-xs text-label-xs text-tertiary-container mb-1">Protein</span>
+<span class="font-section-sm text-section-sm text-primary">180g</span>
+</div>
+<div class="bg-surface-container-high p-3 rounded-lg flex flex-col items-center border border-white/5">
+<span class="font-label-xs text-label-xs text-tertiary-container mb-1">Carbs</span>
+<span class="font-section-sm text-section-sm text-secondary">220g</span>
+</div>
+<div class="bg-surface-container-high p-3 rounded-lg flex flex-col items-center border border-white/5">
+<span class="font-label-xs text-label-xs text-tertiary-container mb-1">Fats</span>
+<span class="font-section-sm text-section-sm text-error">65g</span>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Message - Motivational Gradient Card -->
+<div class="flex items-end gap-3 w-11/12 self-start">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D avatar of an AI fitness coach, sleek dark mode glass aesthetic with glowing green accents, sharp high-contrast lighting, conveying intelligence and motivation, set against a deep obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvZ-irJ6YHd2y7RbNfeXTnlo1C-3CG_sHJs1I-82mX65P6EjHVxFLTmlc4kakDiqN8woID_M4LSkhZisHd7i3Qcmg2RvibqyiecP3UHXqRFRRBcwfFDr3uZNPs26RrAnMgj0R0gBrXQD18-Y64bHmtbJdtTTl-XgLIE0sUjo655ITFQU1QYONm7ZNQLRgNxMVy9m9mutdJZP123CMFvecCWNgk3uzAlJRHg79Mo0-hDkvjMnHbW6ovXztJJnBR7E-b_MFehSCl82qQ"/>
+</div>
+<div class="relative overflow-hidden rounded-2xl rounded-bl-none w-full p-[1px]">
+<div class="absolute inset-0 bg-gradient-to-br from-primary via-surface to-secondary opacity-30"></div>
+<div class="relative glass-panel p-6 rounded-[15px] rounded-bl-none flex flex-col items-center text-center h-full w-full">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="format_quote">format_quote</span>
+<p class="font-section-sm text-section-sm text-on-surface italic">"Consistency is the architecture of success. Let's build it today."</p>
+</div>
+</div>
+</div>
+<!-- Spacer for input area -->
+<div class="h-[120px]"></div>
+</main>
+<!-- Input Area Sticky Bottom -->
+<div class="absolute bottom-0 left-0 w-full bg-surface-container-low/95 backdrop-blur-xl border-t border-white/10 px-screen-padding pt-stack-sm pb-safe-area-bottom z-50">
+<!-- Quick Replies -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar mb-3 pb-1">
+<button class="h-8 px-4 rounded-full border border-secondary-container/50 bg-secondary-container/10 text-secondary-fixed text-label-xs font-label-xs whitespace-nowrap hover:bg-secondary-container/20 transition-colors">
+                Today's workout
+            </button>
+<button class="h-8 px-4 rounded-full border border-secondary-container/50 bg-secondary-container/10 text-secondary-fixed text-label-xs font-label-xs whitespace-nowrap hover:bg-secondary-container/20 transition-colors">
+                Adjust my diet
+            </button>
+</div>
+<!-- Input Box -->
+<div class="relative flex items-center w-full">
+<span class="absolute left-4 text-tertiary-container material-symbols-outlined pointer-events-none" data-icon="mic">mic</span>
+<input class="w-full h-[52px] bg-surface-container-high border border-white/10 rounded-xl pl-12 pr-12 text-body-md font-body-md text-on-surface placeholder:text-tertiary-container focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Message AI Coach..." type="text"/>
+<button class="absolute right-2 w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary hover:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="arrow_upward">arrow_upward</span>
+</button>
+</div>
+</div>
+</body></html>

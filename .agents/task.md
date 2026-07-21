@@ -1,0 +1,27 @@
+- [x] Apply styling foundations
+    - [x] Update `layout.tsx` to load "Hanken Grotesk" and "Material Symbols Outlined"
+    - [x] Update `globals.css` with Tailwind v4 custom theme and glassmorphic classes
+- [x] Implement Auth & Onboarding Views
+    - [x] Redesign `LoginView.tsx` from `sign_in.html`
+    - [x] Redesign `OnboardingWizard.tsx` from `onboarding_flow.html`
+- [x] Implement Dashboard & Layout
+    - [x] Redesign `page.tsx` top bar and layout
+    - [x] Redesign `BottomNav.tsx` highlight styling
+    - [x] Redesign `DashboardHome.tsx` from `dashboard.html`
+- [x] Implement Modules
+    - [x] Redesign `WorkoutModule.tsx` from `workout_planner.html`
+    - [x] Redesign `DietModule.tsx` from `nutrition.html`
+    - [x] Redesign `AICoachChat.tsx` from `ai_coach_chat.html`
+    - [x] Redesign `ProgressTracking.tsx` from `progress_analytics.html` & `progress_photos.html`
+    - [x] Redesign `HabitsTracker.tsx` from `habit_tracker.html`
+    - [x] Redesign `PremiumUpgrade.tsx` from `fitcore_pro.html`
+- [x] Implement Panels
+    - [x] Redesign `TrainerPanel.tsx` from `trainer_dashboard.html`
+    - [x] Redesign `GymOwnerPanel.tsx` from `gym_management.html` & `admin_console.html`
+- [x] Verification
+    - [x] Test build compilation
+- [x] Implement Developer Bypass
+    - [x] Add `Bypass Login (Dev Mode)` button to `LoginView.tsx`
+    - [x] Update `api.ts`'s `request` function to mock all requests when token is `mock-dev-token`
+- [x] Verification of Bypass
+    - [x] Run build compilation to ensure no syntax/TypeScript errors

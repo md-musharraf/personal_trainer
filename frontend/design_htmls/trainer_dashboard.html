@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Trainer Dashboard - FitCore AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#a9acae",
+                      "outline-variant": "#3d4a3d",
+                      "on-primary-fixed-variant": "#005321",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-container": "#3d4042",
+                      "outline": "#869585",
+                      "on-secondary": "#002e6a",
+                      "surface-bright": "#2c3a4c",
+                      "on-tertiary-fixed": "#191c1e",
+                      "inverse-primary": "#006e2f",
+                      "surface-container-highest": "#273647",
+                      "on-secondary-container": "#e6ecff",
+                      "on-secondary-fixed": "#001a42",
+                      "secondary-fixed": "#d8e2ff",
+                      "secondary-container": "#0566d9",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#004395",
+                      "inverse-surface": "#d4e4fa",
+                      "on-surface": "#d4e4fa",
+                      "on-background": "#d4e4fa",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "inverse-on-surface": "#233143",
+                      "surface-container-high": "#1c2b3c",
+                      "surface-variant": "#273647",
+                      "surface-dim": "#051424",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "primary-container": "#22c55e",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-low": "#0d1c2d",
+                      "surface-container-lowest": "#010f1f",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "primary-fixed": "#6bff8f",
+                      "background": "#051424",
+                      "secondary": "#adc6ff",
+                      "tertiary": "#c5c7c9",
+                      "surface-tint": "#4ae176",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-primary-container": "#004b1e",
+                      "on-tertiary": "#2d3133",
+                      "surface-container": "#122131",
+                      "primary": "#4be277",
+                      "on-primary": "#003915",
+                      "surface": "#051424",
+                      "on-surface-variant": "#bccbb9",
+                      "on-primary-fixed": "#002109",
+                      "tertiary-fixed-dim": "#c4c7c9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "stack-lg": "24px",
+                      "stack-sm": "8px",
+                      "safe-area-bottom": "34px",
+                      "gutter": "16px",
+                      "screen-padding": "20px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "section-sm": [
+                              "Hanken Grotesk"
+                      ],
+                      "title-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-xs": [
+                              "Hanken Grotesk"
+                      ],
+                      "hero-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "section-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-xs": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "hero-lg": [
+                              "34px",
+                              {
+                                      "lineHeight": "42px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "15px",
+                              {
+                                      "lineHeight": "22px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #0B1220; /* Level 0 Background */
+            color: #d4e4fa; /* on-background */
+        }
+        
+        .glass-card-standard {
+            background-color: #111827; /* Level 1 */
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .glass-card-premium {
+            background-color: rgba(255,255,255,0.05); /* Level 2 */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-primary-spring {
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-primary-spring:active {
+            transform: scale(0.96);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen pb-[117px] font-body-md text-body-md overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<!-- TopAppBar -->
+<header class="fixed bg-surface/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-screen-padding h-16 w-full z-40 docked full-width top-0">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors duration-200">
+<span class="material-symbols-outlined text-outline hover:opacity-80 scale-95 transition-transform duration-200" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-hero-lg text-hero-lg text-primary tracking-tighter">FitCore AI</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors duration-200">
+<span class="material-symbols-outlined text-outline hover:opacity-80 scale-95 transition-transform duration-200" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="pt-20 px-screen-padding space-y-stack-lg max-w-7xl mx-auto">
+<!-- Welcome & Date -->
+<div class="space-y-stack-sm pt-4">
+<h2 class="font-title-md text-title-md text-on-surface">Trainer Dashboard</h2>
+<p class="text-tertiary-container font-body-md text-body-md">Tuesday, October 24</p>
+</div>
+<!-- KPI Strip (Bento Grid Style) -->
+<section class="grid grid-cols-2 md:grid-cols-3 gap-gutter">
+<!-- KPI 1 -->
+<div class="glass-card-premium rounded-xl p-4 flex flex-col justify-between h-[120px] relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="flex items-center justify-between z-10">
+<span class="material-symbols-outlined text-primary" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="text-xs text-primary-container bg-primary-container/10 px-2 py-1 rounded-full font-medium">+2 this week</span>
+</div>
+<div class="z-10">
+<div class="font-hero-lg text-hero-lg text-on-surface">28</div>
+<div class="font-label-xs text-label-xs text-tertiary-container uppercase tracking-wider">Active Clients</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="glass-card-premium rounded-xl p-4 flex flex-col justify-between h-[120px] relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="flex items-center justify-between z-10">
+<span class="material-symbols-outlined text-secondary" data-icon="event_available" style="font-variation-settings: 'FILL' 1;">event_available</span>
+<span class="text-xs text-tertiary-container bg-white/5 px-2 py-1 rounded-full font-medium">3 remaining</span>
+</div>
+<div class="z-10">
+<div class="font-hero-lg text-hero-lg text-on-surface">5</div>
+<div class="font-label-xs text-label-xs text-tertiary-container uppercase tracking-wider">Sessions Today</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="glass-card-premium rounded-xl p-4 flex flex-col justify-between h-[120px] relative overflow-hidden group col-span-2 md:col-span-1">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-fixed/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="flex items-center justify-between z-10">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="material-symbols-outlined text-tertiary-container text-sm" data-icon="trending_up">trending_up</span>
+</div>
+<div class="z-10">
+<div class="font-hero-lg text-hero-lg text-primary-fixed">$3,240</div>
+<div class="font-label-xs text-label-xs text-tertiary-container uppercase tracking-wider">Revenue MTD</div>
+</div>
+</div>
+</section>
+<!-- Main Content Area: Split Layout for Web, Stacked for Mobile -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg">
+<!-- Left Column: Client Roster -->
+<section class="lg:col-span-2 space-y-stack-md">
+<div class="flex items-center justify-between">
+<h3 class="font-section-sm text-section-sm text-on-surface">Client Roster</h3>
+<button class="text-primary font-label-xs text-label-xs flex items-center hover:opacity-80 transition-opacity">
+                        View All <span class="material-symbols-outlined ml-1 text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Client List -->
+<div class="glass-card-standard rounded-xl divide-y divide-white/5">
+<!-- Client Item 1 -->
+<div class="p-4 flex items-center gap-4 hover:bg-white/[0.02] transition-colors cursor-pointer group">
+<div class="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/10">
+<img alt="Client Avatar" class="w-full h-full object-cover" data-alt="A portrait of a focused male athlete in his late 20s, wearing high-performance dark workout gear, in a modern, moody gym setting with deep obsidian backgrounds and subtle neon blue rim lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGpD8B7WBqhqWRDj0dhCDeifovxmyaCoN1DbZL15IcECiEViJMLRwZHlskURRBVhjnUi0n6c0VKQe9xM-PzOXZZFhvDAK93_4DcjGnpebZOcKH0IOEqz17w4ggCC3Fv_ujLcftjhdpVCKRAUrnIx_hsQ0hT6Cftrr7J3MUAd2ah7nUPXO5jC1NSyTJ8iur1snyEALV3SULmOPgTSajAn7JtOKhBKANXNBUGOkIssU11f5pT80xMuNoFzy-VT-yoYH358dVIU5GNfP3"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-primary-container rounded-full border-2 border-[#111827]"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-section-sm text-section-sm text-on-surface truncate">Marcus Johnson</h4>
+<span class="font-label-xs text-label-xs text-tertiary-container">Active now</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="h-6 px-2 rounded-full border border-secondary/30 bg-secondary/10 text-secondary text-[10px] font-medium flex items-center">Hypertrophy</span>
+<span class="font-label-xs text-label-xs text-outline-variant truncate">Week 4 • Leg Day</span>
+</div>
+</div>
+<!-- Mini Progress Ring -->
+<div class="shrink-0 w-10 h-10 relative flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-white/10" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary progress-ring-circle" cx="18" cy="18" fill="none" r="16" stroke-dasharray="100 100" stroke-dashoffset="25" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[10px] font-bold text-on-surface">75%</span>
+</div>
+<button class="shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="chat_bubble">chat_bubble</span>
+</button>
+</div>
+<!-- Client Item 2 -->
+<div class="p-4 flex items-center gap-4 hover:bg-white/[0.02] transition-colors cursor-pointer group">
+<div class="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/10">
+<img alt="Client Avatar" class="w-full h-full object-cover" data-alt="A portrait of a determined female runner in her 30s, wearing a sleek black athletic top, set against a dark urban backdrop at night with subtle, blurred green and white city lights reflecting off her skin." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTsfeS4Ez3r8tae8T78s7_ui5HCE0pfL0VRq8hFspPRlBJz0Xay6RRdHeHN9QyGtzZvqLQ251SL7eyII_laNzlWXZs6EXWbXOJ0jHOZvy0dABUdfjNRihBRg5FIqIVE4_Eb0fLxOyCeLtY1UnayyCxCBm3PwM5dR3jaMwBim2F-5k79QafTQOvfpwIkbYQP5wkoHe2f7OpA5hlzanb_M3ybPTUwYu-JPQ7FzGrdTVt-d8zg-wdQd46LHds8B6gz_caz6q5hQ7lOHYU"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-section-sm text-section-sm text-on-surface truncate">Sarah Jenkins</h4>
+<span class="font-label-xs text-label-xs text-tertiary-container">2h ago</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="h-6 px-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-[10px] font-medium flex items-center">Marathon Prep</span>
+<span class="font-label-xs text-label-xs text-outline-variant truncate">Rest Day</span>
+</div>
+</div>
+<!-- Mini Progress Ring -->
+<div class="shrink-0 w-10 h-10 relative flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-white/10" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary progress-ring-circle" cx="18" cy="18" fill="none" r="16" stroke-dasharray="100 100" stroke-dashoffset="60" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[10px] font-bold text-on-surface">40%</span>
+</div>
+<button class="shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="chat_bubble">chat_bubble</span>
+</button>
+</div>
+<!-- Client Item 3 -->
+<div class="p-4 flex items-center gap-4 hover:bg-white/[0.02] transition-colors cursor-pointer group">
+<div class="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border border-white/10">
+<div class="w-full h-full bg-surface-variant flex items-center justify-center text-on-surface font-title-md">
+                                DT
+                            </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1">
+<h4 class="font-section-sm text-section-sm text-on-surface truncate">David Thorne</h4>
+<span class="font-label-xs text-label-xs text-error">Missed Check-in</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="h-6 px-2 rounded-full border border-tertiary-container/30 bg-tertiary-container/10 text-tertiary-container text-[10px] font-medium flex items-center">Fat Loss</span>
+<span class="font-label-xs text-label-xs text-outline-variant truncate">Needs Review</span>
+</div>
+</div>
+<div class="shrink-0 w-10 h-10 relative flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<button class="shrink-0 w-10 h-10 rounded-full bg-error/10 border border-error/20 flex items-center justify-center hover:bg-error/20 transition-colors">
+<span class="material-symbols-outlined text-error" data-icon="chat_bubble">chat_bubble</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Column: Today's Schedule -->
+<section class="space-y-stack-md">
+<div class="flex items-center justify-between">
+<h3 class="font-section-sm text-section-sm text-on-surface">Today's Schedule</h3>
+<button class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-sm text-on-surface" data-icon="add">add</span>
+</button>
+</div>
+<!-- Timeline Container -->
+<div class="relative pl-6 space-y-6 before:absolute before:inset-y-0 before:left-[11px] before:w-0.5 before:bg-white/10">
+<!-- Timeline Item 1 (Past) -->
+<div class="relative">
+<div class="absolute -left-6 w-6 h-full flex justify-center top-1">
+<div class="w-3 h-3 rounded-full bg-surface border-2 border-outline-variant z-10"></div>
+</div>
+<div class="glass-card-standard rounded-lg p-3 opacity-60">
+<div class="font-label-xs text-label-xs text-outline-variant mb-1">08:00 AM - 09:00 AM</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Virtual Form Check</div>
+<div class="font-label-xs text-label-xs text-tertiary-container mt-1">w/ Marcus Johnson</div>
+</div>
+</div>
+<!-- Timeline Item 2 (Active/Next) -->
+<div class="relative">
+<div class="absolute -left-6 w-6 h-full flex justify-center top-1">
+<div class="w-3 h-3 rounded-full bg-primary shadow-[0_0_10px_rgba(34,197,94,0.5)] z-10"></div>
+</div>
+<div class="glass-card-premium rounded-lg p-4 border-l-2 border-l-primary">
+<div class="flex justify-between items-start mb-1">
+<div class="font-label-xs text-label-xs text-primary font-bold">11:30 AM - 12:30 PM</div>
+<span class="bg-primary/20 text-primary text-[10px] px-2 py-0.5 rounded-sm">In 15m</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">1-on-1 Nutrition Consult</div>
+<div class="font-label-xs text-label-xs text-tertiary-container mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="videocam">videocam</span>
+                                Zoom Link Ready
+                            </div>
+<button class="mt-3 w-full h-10 bg-primary/10 text-primary border border-primary/20 rounded-lg font-label-xs font-bold hover:bg-primary/20 transition-colors btn-primary-spring flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="play_arrow">play_arrow</span> Start Session
+                            </button>
+</div>
+</div>
+<!-- Timeline Item 3 (Future) -->
+<div class="relative">
+<div class="absolute -left-6 w-6 h-full flex justify-center top-1">
+<div class="w-3 h-3 rounded-full bg-surface border-2 border-white/30 z-10"></div>
+</div>
+<div class="glass-card-standard rounded-lg p-3">
+<div class="font-label-xs text-label-xs text-tertiary-container mb-1">02:00 PM - 03:00 PM</div>
+<div class="font-body-md text-body-md text-on-surface font-medium">Program Review</div>
+<div class="font-label-xs text-label-xs text-tertiary-container mt-1">w/ Sarah Jenkins</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="h-8"></div> <!-- Spacer for bottom nav -->
+</main>
+<!-- BottomNavBar (Trainer Specific) -->
+<nav class="bg-surface-container-low/95 backdrop-blur-xl border-t border-white/10 fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe-area-bottom fixed bottom-0 w-full h-[83px] z-50">
+<a class="flex flex-col items-center justify-center text-primary font-bold scale-95 transition-all duration-300 ease-out hover:text-primary-fixed group w-16" href="#">
+<div class="relative p-1 rounded-full group-hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<span class="font-label-xs text-label-xs mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-tertiary-container scale-95 transition-all duration-300 ease-out hover:text-primary-fixed group w-16" href="#">
+<div class="relative p-1 rounded-full group-hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<span class="font-label-xs text-label-xs mt-1">Clients</span>
+</a>
+<!-- FAB style center button for Program Builder -->
+<div class="relative -top-5">
+<a class="w-14 h-14 bg-primary text-on-primary rounded-full flex flex-col items-center justify-center shadow-[0_8px_16px_rgba(34,197,94,0.3)] btn-primary-spring border-4 border-[#0B1220]" href="#">
+<span class="material-symbols-outlined" data-icon="edit_square">edit_square</span>
+</a>
+</div>
+<a class="flex flex-col items-center justify-center text-tertiary-container scale-95 transition-all duration-300 ease-out hover:text-primary-fixed group w-16 relative" href="#">
+<div class="relative p-1 rounded-full group-hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<div class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface-container-low"></div>
+</div>
+<span class="font-label-xs text-label-xs mt-1">Messages</span>
+</a>
+<a class="flex flex-col items-center justify-center text-tertiary-container scale-95 transition-all duration-300 ease-out hover:text-primary-fixed group w-16" href="#">
+<div class="relative p-1 rounded-full group-hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<span class="font-label-xs text-label-xs mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Trigger subtle entrance animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const circles = document.querySelectorAll('.progress-ring-circle');
+            setTimeout(() => {
+                circles.forEach(circle => {
+                    const offset = circle.getAttribute('stroke-dashoffset');
+                    circle.style.strokeDashoffset = '100'; // Start empty
+                    // Trigger reflow
+                    void circle.offsetWidth;
+                    circle.style.strokeDashoffset = offset; // Animate to value
+                });
+            }, 100);
+        });
+    </script>
+</body></html>

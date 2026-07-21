@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitCore AI - Diet Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#a9acae",
+                      "outline-variant": "#3d4a3d",
+                      "on-primary-fixed-variant": "#005321",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-tertiary-container": "#3d4042",
+                      "outline": "#869585",
+                      "on-secondary": "#002e6a",
+                      "surface-bright": "#2c3a4c",
+                      "on-tertiary-fixed": "#191c1e",
+                      "inverse-primary": "#006e2f",
+                      "surface-container-highest": "#273647",
+                      "on-secondary-container": "#e6ecff",
+                      "on-secondary-fixed": "#001a42",
+                      "secondary-fixed": "#d8e2ff",
+                      "secondary-container": "#0566d9",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#004395",
+                      "inverse-surface": "#d4e4fa",
+                      "on-surface": "#d4e4fa",
+                      "on-background": "#d4e4fa",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "inverse-on-surface": "#233143",
+                      "surface-container-high": "#1c2b3c",
+                      "surface-variant": "#273647",
+                      "surface-dim": "#051424",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "primary-container": "#22c55e",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-low": "#0d1c2d",
+                      "surface-container-lowest": "#010f1f",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "primary-fixed": "#6bff8f",
+                      "background": "#051424",
+                      "secondary": "#adc6ff",
+                      "tertiary": "#c5c7c9",
+                      "surface-tint": "#4ae176",
+                      "primary-fixed-dim": "#4ae176",
+                      "on-primary-container": "#004b1e",
+                      "on-tertiary": "#2d3133",
+                      "surface-container": "#122131",
+                      "primary": "#4be277",
+                      "on-primary": "#003915",
+                      "surface": "#051424",
+                      "on-surface-variant": "#bccbb9",
+                      "on-primary-fixed": "#002109",
+                      "tertiary-fixed-dim": "#c4c7c9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "stack-lg": "24px",
+                      "stack-sm": "8px",
+                      "safe-area-bottom": "34px",
+                      "gutter": "16px",
+                      "screen-padding": "20px",
+                      "stack-md": "16px"
+              },
+              "fontFamily": {
+                      "section-sm": ["Hanken Grotesk"],
+                      "title-md": ["Hanken Grotesk"],
+                      "label-xs": ["Hanken Grotesk"],
+                      "hero-lg": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "section-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "title-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-xs": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "hero-lg": ["34px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B1220;
+            color: #d4e4fa;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .standard-card {
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-[117px] relative">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-screen-padding h-16 w-full z-40 docked full-width top-0 sticky">
+<button class="scale-95 transition-transform duration-200 hover:opacity-80 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-title-md text-title-md font-hero-lg text-hero-lg text-primary tracking-tighter">FitCore AI</h1>
+<button class="scale-95 transition-transform duration-200 hover:opacity-80 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+</header>
+<main class="px-screen-padding pt-stack-md flex flex-col gap-stack-lg">
+<!-- Date Strip -->
+<div class="flex overflow-x-auto hide-scrollbar gap-stack-sm pb-2 -mx-screen-padding px-screen-padding">
+<div class="flex-shrink-0 w-16 h-20 rounded-xl flex flex-col items-center justify-center standard-card">
+<span class="font-label-xs text-label-xs text-tertiary-container">MON</span>
+<span class="font-section-sm text-section-sm">12</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-xl flex flex-col items-center justify-center standard-card">
+<span class="font-label-xs text-label-xs text-tertiary-container">TUE</span>
+<span class="font-section-sm text-section-sm">13</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-xl flex flex-col items-center justify-center glass-card border-primary/30 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/10"></div>
+<span class="font-label-xs text-label-xs text-primary z-10">WED</span>
+<span class="font-section-sm text-section-sm text-primary z-10">14</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-xl flex flex-col items-center justify-center standard-card">
+<span class="font-label-xs text-label-xs text-tertiary-container">THU</span>
+<span class="font-section-sm text-section-sm">15</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-xl flex flex-col items-center justify-center standard-card">
+<span class="font-label-xs text-label-xs text-tertiary-container">FRI</span>
+<span class="font-section-sm text-section-sm">16</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-xl flex flex-col items-center justify-center standard-card">
+<span class="font-label-xs text-label-xs text-tertiary-container">SAT</span>
+<span class="font-section-sm text-section-sm">17</span>
+</div>
+<div class="flex-shrink-0 w-16 h-20 rounded-xl flex flex-col items-center justify-center standard-card">
+<span class="font-label-xs text-label-xs text-tertiary-container">SUN</span>
+<span class="font-section-sm text-section-sm">18</span>
+</div>
+</div>
+<!-- Calorie Ring Card -->
+<section class="glass-card rounded-[20px] p-6 flex flex-col items-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+<h2 class="font-section-sm text-section-sm w-full text-left mb-6">Daily Calories</h2>
+<div class="relative w-48 h-48 mb-6">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<!-- Track -->
+<circle cx="50" cy="50" fill="none" r="45" stroke="rgba(255,255,255,0.1)" stroke-width="4"></circle>
+<!-- Progress (approx 65%) -->
+<circle class="progress-ring__circle" cx="50" cy="50" fill="none" r="45" stroke="url(#gradient-cal)" stroke-dasharray="282.7" stroke-dashoffset="98.9" stroke-linecap="round" stroke-width="6"></circle>
+<defs>
+<lineargradient id="gradient-cal" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#22C55E"></stop>
+<stop offset="100%" stop-color="#3B82F6"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-hero-lg text-hero-lg text-white">1,420</span>
+<span class="font-label-xs text-label-xs text-tertiary-container">Eaten</span>
+</div>
+</div>
+<div class="flex justify-between w-full text-center">
+<div class="flex flex-col gap-1">
+<span class="font-label-xs text-label-xs text-tertiary-container">Goal</span>
+<span class="font-body-md text-body-md font-semibold">2,200</span>
+</div>
+<div class="w-px bg-white/10 h-8 self-center"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label-xs text-label-xs text-tertiary-container">Remaining</span>
+<span class="font-body-md text-body-md font-semibold text-primary">780</span>
+</div>
+<div class="w-px bg-white/10 h-8 self-center"></div>
+<div class="flex flex-col gap-1">
+<span class="font-label-xs text-label-xs text-tertiary-container">Burned</span>
+<span class="font-body-md text-body-md font-semibold text-[#f59e0b]">350</span>
+</div>
+</div>
+</section>
+<!-- Macro Bar Cards (Bento) -->
+<section class="grid grid-cols-3 gap-gutter">
+<div class="standard-card rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="font-label-xs text-label-xs text-[#3B82F6]">Protein</span>
+<span class="material-symbols-outlined text-[16px] text-[#3B82F6]" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<div>
+<span class="font-section-sm text-section-sm">85g</span>
+<span class="font-label-xs text-label-xs text-tertiary-container block">/ 150g</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-[#3B82F6] h-full rounded-full" style="width: 56%"></div>
+</div>
+</div>
+<div class="standard-card rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="font-label-xs text-label-xs text-[#f97316]">Carbs</span>
+<span class="material-symbols-outlined text-[16px] text-[#f97316]" style="font-variation-settings: 'FILL' 1;">bakery_dining</span>
+</div>
+<div>
+<span class="font-section-sm text-section-sm">120g</span>
+<span class="font-label-xs text-label-xs text-tertiary-container block">/ 200g</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-[#f97316] h-full rounded-full" style="width: 60%"></div>
+</div>
+</div>
+<div class="standard-card rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="font-label-xs text-label-xs text-[#eab308]">Fat</span>
+<span class="material-symbols-outlined text-[16px] text-[#eab308]" style="font-variation-settings: 'FILL' 1;">opacity</span>
+</div>
+<div>
+<span class="font-section-sm text-section-sm">45g</span>
+<span class="font-label-xs text-label-xs text-tertiary-container block">/ 65g</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-[#eab308] h-full rounded-full" style="width: 69%"></div>
+</div>
+</div>
+</section>
+<!-- AI Meal Suggestion -->
+<section class="glass-card rounded-[20px] p-5 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent"></div>
+<div class="relative z-10 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-section-sm text-section-sm">AI Coach Suggestion</h3>
+<p class="font-label-xs text-label-xs text-tertiary-container">Optimize your macros for dinner</p>
+</div>
+</div>
+<button class="h-[56px] w-full bg-primary text-on-primary rounded-xl font-section-sm text-section-sm flex items-center justify-center gap-2 active:scale-96 transition-transform duration-200 hover:opacity-90">
+<span class="material-symbols-outlined text-[20px]">restaurant_menu</span>
+                    Generate Dinner Idea
+                </button>
+</div>
+</section>
+<!-- Water Intake -->
+<section class="standard-card rounded-[20px] p-5">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-section-sm text-section-sm">Hydration</h3>
+<span class="font-label-xs text-label-xs text-tertiary-container">5 / 8 Glasses</span>
+</div>
+<div class="flex justify-between">
+<span class="material-symbols-outlined text-[#3B82F6] text-[28px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="material-symbols-outlined text-[#3B82F6] text-[28px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="material-symbols-outlined text-[#3B82F6] text-[28px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="material-symbols-outlined text-[#3B82F6] text-[28px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="material-symbols-outlined text-[#3B82F6] text-[28px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="material-symbols-outlined text-white/10 text-[28px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="material-symbols-outlined text-white/10 text-[28px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="material-symbols-outlined text-white/10 text-[28px]" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe-area-bottom bg-surface-container-low/95 backdrop-blur-xl border-t border-white/10 h-[83px] z-50 md:hidden">
+<a class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out w-16" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-xs text-label-xs">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out w-16" href="#">
+<span class="material-symbols-outlined mb-1">fitness_center</span>
+<span class="font-label-xs text-label-xs">Workout</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold scale-95 transition-all duration-300 ease-out w-16 relative" href="#">
+<div class="absolute -top-1 w-10 h-1 bg-primary rounded-full"></div>
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">gleaf</span>
+<span class="font-label-xs text-label-xs">Nutrition</span>
+</a>
+<a class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out w-16" href="#">
+<span class="material-symbols-outlined mb-1">monitoring</span>
+<span class="font-label-xs text-label-xs">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out w-16" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-xs text-label-xs">Profile</span>
+</a>
+</nav>
+</body></html>

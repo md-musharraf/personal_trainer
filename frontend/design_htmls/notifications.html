@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notifications Center</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Hanken Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#a9acae",
+                        "outline-variant": "#3d4a3d",
+                        "on-primary-fixed-variant": "#005321",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-tertiary-container": "#3d4042",
+                        "outline": "#869585",
+                        "on-secondary": "#002e6a",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary-fixed": "#191c1e",
+                        "inverse-primary": "#006e2f",
+                        "surface-container-highest": "#273647",
+                        "on-secondary-container": "#e6ecff",
+                        "on-secondary-fixed": "#001a42",
+                        "secondary-fixed": "#d8e2ff",
+                        "secondary-container": "#0566d9",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004395",
+                        "inverse-surface": "#d4e4fa",
+                        "on-surface": "#d4e4fa",
+                        "on-background": "#d4e4fa",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "inverse-on-surface": "#233143",
+                        "surface-container-high": "#1c2b3c",
+                        "surface-variant": "#273647",
+                        "surface-dim": "#051424",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-container-lowest": "#010f1f",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-fixed": "#6bff8f",
+                        "background": "#051424",
+                        "secondary": "#adc6ff",
+                        "tertiary": "#c5c7c9",
+                        "surface-tint": "#4ae176",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-primary-container": "#004b1e",
+                        "on-tertiary": "#2d3133",
+                        "surface-container": "#122131",
+                        "primary": "#4be277",
+                        "on-primary": "#003915",
+                        "surface": "#051424",
+                        "on-surface-variant": "#bccbb9",
+                        "on-primary-fixed": "#002109",
+                        "tertiary-fixed-dim": "#c4c7c9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "safe-area-bottom": "34px",
+                        "gutter": "16px",
+                        "screen-padding": "20px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "section-sm": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "label-xs": ["Hanken Grotesk"],
+                        "hero-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "section-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "title-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "hero-lg": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Hide scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .swipe-card-container {
+            scroll-snap-type: x mandatory;
+            display: flex;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+        }
+        .swipe-card {
+            scroll-snap-align: start;
+            flex: none;
+            width: 100%;
+        }
+        .swipe-action {
+            scroll-snap-align: end;
+            flex: none;
+            width: 80px; /* Width of the delete button area */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen relative pb-[120px] antialiased">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-screen-padding h-16 w-full">
+<button class="text-on-surface hover:text-primary transition-colors flex items-center justify-center p-2 -ml-2 rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary icon-fill">notifications</span>
+<h1 class="font-title-md text-title-md text-on-surface">Notifications</h1>
+</div>
+<button class="font-label-xs text-label-xs text-primary hover:opacity-80 transition-opacity uppercase tracking-wider">
+            Mark all read
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-screen-padding py-6 space-y-stack-lg">
+<!-- Section: Today -->
+<section class="space-y-stack-md">
+<h2 class="font-section-sm text-section-sm text-tertiary-container flex items-center gap-2">
+                Today
+                <div class="h-px bg-white/10 flex-grow ml-2"></div>
+</h2>
+<!-- Card: Workout (Green) -->
+<div class="relative bg-surface-container-high/60 backdrop-blur-xl border border-white/5 rounded-xl p-4 shadow-[0_4px_24px_rgba(0,0,0,0.2)]">
+<!-- Unread Dot -->
+<div class="absolute top-4 right-4 w-2.5 h-2.5 bg-primary rounded-full shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center">
+<span class="bg-primary/10 border border-primary/20 text-primary px-2.5 py-1 rounded-full font-label-xs text-label-xs flex items-center gap-1.5 w-fit">
+<span class="material-symbols-outlined text-[14px]">fitness_center</span>
+                            Workout
+                        </span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Hypertrophy Phase 2 Unlocked</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">Your new 4-week training block is ready. It focuses on progressive overload for your lower body.</p>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary-container">10:42 AM</span>
+</div>
+</div>
+<!-- Card: AI Coach (Blue) -->
+<div class="relative bg-surface-container-high/60 backdrop-blur-xl border border-white/5 rounded-xl p-4 shadow-[0_4px_24px_rgba(0,0,0,0.2)]">
+<!-- Unread Dot -->
+<div class="absolute top-4 right-4 w-2.5 h-2.5 bg-primary rounded-full shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center">
+<span class="bg-secondary/10 border border-secondary/20 text-secondary px-2.5 py-1 rounded-full font-label-xs text-label-xs flex items-center gap-1.5 w-fit">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+                            AI Coach
+                        </span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Form Correction Insight</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">I noticed your deadlift velocity dropped significantly on set 3. Ensure your hips aren't shooting up too early.</p>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary-container">8:15 AM</span>
+</div>
+</div>
+</section>
+<!-- Section: Yesterday -->
+<section class="space-y-stack-md">
+<h2 class="font-section-sm text-section-sm text-tertiary-container flex items-center gap-2">
+                Yesterday
+                <div class="h-px bg-white/10 flex-grow ml-2"></div>
+</h2>
+<!-- Card: Streak (Orange/Error palette for warmth) -->
+<div class="relative bg-surface-container-high/40 backdrop-blur-xl border border-white/5 rounded-xl p-4 opacity-80">
+<div class="flex flex-col gap-3">
+<div class="flex items-center">
+<span class="bg-error/10 border border-error/20 text-error px-2.5 py-1 rounded-full font-label-xs text-label-xs flex items-center gap-1.5 w-fit">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+                            Streak
+                        </span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">7-Day Streak Achieved!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">You've hit your protein and calorie goals for a full week. Your metabolism is primed.</p>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary-container">Yesterday, 9:00 PM</span>
+</div>
+</div>
+</section>
+<!-- Section: This Week -->
+<section class="space-y-stack-md">
+<h2 class="font-section-sm text-section-sm text-tertiary-container flex items-center gap-2">
+                This Week
+                <div class="h-px bg-white/10 flex-grow ml-2"></div>
+</h2>
+<!-- Card: Achievement (Purple/Inverse-Primary mapped) -> Using secondary-fixed for a varied hue -->
+<div class="relative rounded-xl overflow-hidden bg-error-container/20"> <!-- Background reveals on swipe -->
+<div class="absolute right-0 top-0 bottom-0 w-[80px] flex items-center justify-center bg-error/20 text-error">
+<span class="material-symbols-outlined">delete</span>
+</div>
+<!-- Swipable container simulation -->
+<div class="swipe-card-container w-full h-full">
+<!-- The actual card content, slightly transformed to show swipe hint -->
+<div class="swipe-card relative bg-surface-container-high/40 backdrop-blur-xl border border-white/5 p-4 rounded-xl opacity-80 transform -translate-x-4 transition-transform">
+<div class="flex flex-col gap-3">
+<div class="flex items-center">
+<span class="bg-inverse-primary/20 border border-inverse-primary/30 text-surface-tint px-2.5 py-1 rounded-full font-label-xs text-label-xs flex items-center gap-1.5 w-fit">
+<span class="material-symbols-outlined text-[14px]">emoji_events</span>
+                                    Achievement
+                                </span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">New 1RM: Bench Press</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">Congratulations! You successfully pressed 225lbs, breaking your previous plateau.</p>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary-container">Tuesday</span>
+</div>
+</div>
+<div class="swipe-action"></div>
+</div>
+</div>
+<!-- Card: General / Read -->
+<div class="relative bg-surface-container-high/40 backdrop-blur-xl border border-white/5 rounded-xl p-4 opacity-80">
+<div class="flex flex-col gap-3">
+<div class="flex items-center">
+<span class="bg-tertiary/10 border border-tertiary/20 text-tertiary px-2.5 py-1 rounded-full font-label-xs text-label-xs flex items-center gap-1.5 w-fit">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                            System
+                        </span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">App Update v2.4</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 line-clamp-2">We've added new macro tracking features and improved the Apple Health sync reliability.</p>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary-container">Monday</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual AI Coach FAB (Anchored above Bottom Nav) -->
+<div class="fixed bottom-[100px] right-4 z-50">
+<button class="w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full shadow-[0_8px_32px_rgba(5,102,217,0.4)] flex items-center justify-center hover:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-[28px] icon-fill">auto_awesome</span>
+</button>
+</div>
+<!-- Bottom Navigation Shell (From JSON, forced inactive state since this is a sub-screen) -->
+<nav class="bg-surface-container-low/95 backdrop-blur-xl border-t border-white/10 fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe-area-bottom h-[83px] z-50">
+<button class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary-fixed transition-colors">home</span>
+<span class="font-label-xs text-label-xs">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary-fixed transition-colors">fitness_center</span>
+<span class="font-label-xs text-label-xs">Workout</span>
+</button>
+<button class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary-fixed transition-colors">gleaf</span>
+<span class="font-label-xs text-label-xs">Nutrition</span>
+</button>
+<button class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary-fixed transition-colors">monitoring</span>
+<span class="font-label-xs text-label-xs">Progress</span>
+</button>
+<button class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary-fixed transition-colors">person</span>
+<span class="font-label-xs text-label-xs">Profile</span>
+</button>
+</nav>
+</body></html>

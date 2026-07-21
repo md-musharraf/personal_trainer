@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitCore AI - Settings</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#a9acae",
+                        "outline-variant": "#3d4a3d",
+                        "on-primary-fixed-variant": "#005321",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-tertiary-container": "#3d4042",
+                        "outline": "#869585",
+                        "on-secondary": "#002e6a",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary-fixed": "#191c1e",
+                        "inverse-primary": "#006e2f",
+                        "surface-container-highest": "#273647",
+                        "on-secondary-container": "#e6ecff",
+                        "on-secondary-fixed": "#001a42",
+                        "secondary-fixed": "#d8e2ff",
+                        "secondary-container": "#0566d9",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004395",
+                        "inverse-surface": "#d4e4fa",
+                        "on-surface": "#d4e4fa",
+                        "on-background": "#d4e4fa",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "inverse-on-surface": "#233143",
+                        "surface-container-high": "#1c2b3c",
+                        "surface-variant": "#273647",
+                        "surface-dim": "#051424",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-container-lowest": "#010f1f",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-fixed": "#6bff8f",
+                        "background": "#051424",
+                        "secondary": "#adc6ff",
+                        "tertiary": "#c5c7c9",
+                        "surface-tint": "#4ae176",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-primary-container": "#004b1e",
+                        "on-tertiary": "#2d3133",
+                        "surface-container": "#122131",
+                        "primary": "#4be277",
+                        "on-primary": "#003915",
+                        "surface": "#051424",
+                        "on-surface-variant": "#bccbb9",
+                        "on-primary-fixed": "#002109",
+                        "tertiary-fixed-dim": "#c4c7c9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "safe-area-bottom": "34px",
+                        "gutter": "16px",
+                        "screen-padding": "20px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "section-sm": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "label-xs": ["Hanken Grotesk"],
+                        "hero-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "section-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "title-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "hero-lg": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base Glassmorphism utilities to support complex UI layers */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #22c55e;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #22c55e;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-[120px] overflow-x-hidden font-body-md selection:bg-primary-container/30">
+<!-- TopAppBar JSON Component -->
+<header class="fixed top-0 flex justify-between items-center px-screen-padding h-16 w-full z-40 bg-surface/80 backdrop-blur-xl border-b border-white/10 no-shadows">
+<button class="material-symbols-outlined text-primary hover:opacity-80 scale-95 transition-transform duration-200">arrow_back</button>
+<h1 class="font-title-md text-title-md text-primary tracking-tighter">FitCore AI</h1>
+<button class="material-symbols-outlined text-primary hover:opacity-80 scale-95 transition-transform duration-200">settings</button>
+</header>
+<!-- Main Settings Content Canvas -->
+<main class="pt-[88px] px-screen-padding flex flex-col gap-stack-lg max-w-2xl mx-auto">
+<!-- Profile Card -->
+<section class="glass-card rounded-xl p-gutter flex items-center gap-gutter">
+<div class="relative w-16 h-16 shrink-0">
+<img class="w-full h-full rounded-full object-cover border-2 border-primary/20" data-alt="A cinematic, high-contrast studio portrait of a fit, athletic individual in sleek dark athletic wear. The lighting is high-key but dramatic, featuring vibrant green edge lighting on an obsidian black background, emphasizing a high-performance tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwhccAQr57ZIeaN9IRzuw9V3MZ6okiSTqlkrN--DhaBjHyc-Mib2PpF1rt8h5FB_TkduHn63R7rKY6aM2X8LK6Dk3EteyHtRT9DQpH2xIRd95fh2Kx1w4ot-NolF_fwOqWZE7xE0chN3Xa2aA7uQj0tyTep_H8tG5INrIxMlHIsqjRECYqrLGjiWk48e1MuMsyK79IitE-He0A-O38BV8w5rzPuUfXovFMVCU1i47v-RkHbIMKwHp2nAT0cDW5uCJrpRToAm_LNaQe"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<h2 class="font-section-sm text-section-sm text-on-surface">Alex Mercer</h2>
+<p class="font-body-md text-body-md text-tertiary-container mt-1">Free Tier</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-highest px-3 py-1.5 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-xs text-label-xs text-primary font-semibold tracking-wide">PRO</span>
+</div>
+</section>
+<!-- Settings Groups (Bento-style list clusters) -->
+<div class="flex flex-col gap-stack-md">
+<!-- Account & General -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col">
+<button class="flex justify-between items-center px-gutter py-4 hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">person</span>
+<span class="font-body-md text-body-md text-on-surface">Account</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<div class="h-px w-full bg-white/5 ml-12"></div>
+<button class="flex justify-between items-center px-gutter py-4 hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">tune</span>
+<span class="font-body-md text-body-md text-on-surface">Preferences</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-tertiary-container">Units, Language</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</button>
+</div>
+<!-- Fitness & AI -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col">
+<button class="flex justify-between items-center px-gutter py-4 hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">ecg_heart</span>
+<span class="font-body-md text-body-md text-on-surface">Fitness</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-tertiary-container">Activity, Heart Rate</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</button>
+<div class="h-px w-full bg-white/5 ml-12"></div>
+<button class="flex justify-between items-center px-gutter py-4 hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">robot_2</span>
+<span class="font-body-md text-body-md text-on-surface">AI Coach</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs text-tertiary-container">Personality, Focus</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</button>
+</div>
+<!-- Toggles -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col">
+<div class="flex justify-between items-center px-gutter py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">fingerprint</span>
+<span class="font-body-md text-body-md text-on-surface">Biometric Login</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<div class="h-px w-full bg-white/5 ml-12"></div>
+<div class="flex justify-between items-center px-gutter py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">dark_mode</span>
+<span class="font-body-md text-body-md text-on-surface">Dark Mode</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" disabled="" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container opacity-50"></div>
+</label>
+</div>
+</div>
+<!-- Support & Privacy -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col">
+<button class="flex justify-between items-center px-gutter py-4 hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">shield</span>
+<span class="font-body-md text-body-md text-on-surface">Privacy Policy</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<div class="h-px w-full bg-white/5 ml-12"></div>
+<button class="flex justify-between items-center px-gutter py-4 hover:bg-white/5 transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">help</span>
+<span class="font-body-md text-body-md text-on-surface">Support</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Sign Out Button -->
+<div class="pt-4">
+<button class="w-full h-[56px] flex items-center justify-center gap-2 border border-error/50 text-error hover:bg-error/10 rounded-[14px] font-body-md text-body-md font-semibold scale-95 transition-all duration-200 hover:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                Sign Out
+            </button>
+</div>
+</main>
+<!-- BottomNavBar JSON Component -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe-area-bottom h-[83px] z-50 bg-surface-container-low/95 backdrop-blur-xl border-t border-white/10 no-shadows md:hidden">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out group w-16" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px] group-hover:scale-110 transition-transform">home</span>
+<span class="font-label-xs text-label-xs">Home</span>
+</a>
+<!-- Workout (Inactive) -->
+<a class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out group w-16" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px] group-hover:scale-110 transition-transform">fitness_center</span>
+<span class="font-label-xs text-label-xs">Workout</span>
+</a>
+<!-- Nutrition (Inactive) -->
+<a class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out group w-16" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px] group-hover:scale-110 transition-transform">gleaf</span>
+<span class="font-label-xs text-label-xs">Nutrition</span>
+</a>
+<!-- Progress (Inactive) -->
+<a class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out group w-16" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px] group-hover:scale-110 transition-transform">monitoring</span>
+<span class="font-label-xs text-label-xs">Progress</span>
+</a>
+<!-- Profile (Active - Settings implies Profile context) -->
+<a class="flex flex-col items-center justify-center text-primary font-bold scale-95 transition-all duration-300 ease-out w-16" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-xs text-label-xs">Profile</span>
+</a>
+</nav>
+</body></html>

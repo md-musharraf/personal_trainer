@@ -1,0 +1,253 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  COACH
+  ADMIN
+}
+
+enum PlanType {
+  FREE
+  PREMIUM
+  ENTERPRISE
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  passwordHash  String?
+  role          Role           @default(USER)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  profile       UserProfile?
+  onboarding    Onboarding?
+  workoutPlans  WorkoutPlan[]
+  dietPlans     DietPlan[]
+  habitLogs     HabitLog[]
+  progressLogs  ProgressLog[]
+  chatSessions  ChatSession[]
+  memories      MemoryEntry[]
+  subscription  Subscription?
+  waterLogs     WaterLog[]
+  dailyNutritionLogs DailyNutritionLog[]
+  
+  // Multi-tenant SaaS properties (Phase 5)
+  gymId         String?
+  gym           Gym?           @relation(fields: [gymId], references: [id])
+}
+
+model Gym {
+  id        String   @id @default(uuid())
+  name      String
+  domain    String   @unique
+  ownerId   String
+  createdAt DateTime @default(now())
+  users     User[]
+}
+
+model UserProfile {
+  id         String   @id @default(uuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstName  String
+  lastName   String
+  avatarUrl  String?
+  birthDate  DateTime
+  gender     String
+  city       String?
+  state      String?
+  country    String?  @default("IN")
+}
+
+model Onboarding {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  height         Float    // cm
+  weight         Float    // kg
+  targetWeight   Float?   // kg
+  activityLevel  String   // SEDENTARY, ACTIVE, etc.
+  fitnessGoal    String   // FAT_LOSS, MUSCLE_GAIN, ATHLETICISM
+  sleepHours        Float?
+  waterIntake       String?
+  workoutExperience String?
+  daysPerWeek       Int?
+  workoutLocation   String?
+  equipment         String[]
+  timeAvailability  Int?
+  occupation        String?
+  dietType          String?
+  country           String?  @default("IN")
+  monthlyBudget     Float?
+  injuries             String[]
+  medicalConditions    String[]
+  mobilityRestrictions String[]
+  healthDetails        String?
+  supplements          String[]
+  recommendSupplements Boolean?
+  dietPreference    String?   // VEGAN, KETO, BALANCED
+  dailyBudget       Float?   // Currency unit
+  bmi            Float
+  bmr            Float
+  tdee                 Float?
+  maintenanceCalories  Float?
+  waterTarget          Float?
+  targetCalories Float
+  targetProtein  Float
+  targetCarbs    Float
+  targetFats     Float
+}
+
+model WorkoutPlan {
+  id          String         @id @default(uuid())
+  userId      String
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  days        WorkoutDay[]
+}
+
+model WorkoutDay {
+  id            String            @id @default(uuid())
+  workoutPlanId String
+  workoutPlan   WorkoutPlan       @relation(fields: [workoutPlanId], references: [id], onDelete: Cascade)
+  dayName       String            // Monday, Day 1
+  exercises     WorkoutExercise[]
+}
+
+model WorkoutExercise {
+  id           String     @id @default(uuid())
+  workoutDayId String
+  workoutDay   WorkoutDay @relation(fields: [workoutDayId], references: [id], onDelete: Cascade)
+  name         String
+  sets         Int
+  reps         String     // e.g. "8-12" or "AMRAP"
+  restSeconds  Int
+  notes        String?
+}
+
+model DietPlan {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  createdAt   DateTime  @default(now())
+  isActive    Boolean   @default(true)
+  meals       Meal[]
+}
+
+model Meal {
+  id         String     @id @default(uuid())
+  dietPlanId String
+  dietPlan   DietPlan   @relation(fields: [dietPlanId], references: [id], onDelete: Cascade)
+  name       String     // Breakfast, Snack 1
+  timeOfDay  String?    // e.g., "08:00"
+  items      MealItem[]
+}
+
+model MealItem {
+  id        String @id @default(uuid())
+  mealId    String
+  meal      Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  foodName  String
+  quantity  Float  // g, ml, pieces
+  unit      String // "g", "oz", "serving"
+  calories  Float
+  protein   Float
+  carbs     Float
+  fats      Float
+}
+
+model HabitLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  habitName String
+  date      DateTime @db.Date
+  completed Boolean  @default(false)
+  
+  @@unique([userId, habitName, date])
+}
+
+model ProgressLog {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date          DateTime @default(now())
+  weight        Float?
+  bodyFatPct    Float?
+  photoR2Key    String?  // Cloudflare R2 identifier for progress photo
+  muscleMassKg  Float?
+}
+
+model ChatSession {
+  id        String        @id @default(uuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String        @default("New Chat")
+  createdAt DateTime      @default(now())
+  messages  ChatMessage[]
+}
+
+model ChatMessage {
+  id            String      @id @default(uuid())
+  chatSessionId String
+  chatSession   ChatSession @relation(fields: [chatSessionId], references: [id], onDelete: Cascade)
+  sender        String      // "USER" or "ASSISTANT"
+  content       String
+  createdAt     DateTime    @default(now())
+}
+
+// Model for semantic user memory using pgvector extensions (handled via raw queries in prisma)
+model MemoryEntry {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category   String   // "ALLERGY", "GOAL", "INJURY", "PREFERENCE"
+  fact       String   // The text statement
+  createdAt  DateTime @default(now())
+}
+
+model Subscription {
+  id                   String     @id @default(uuid())
+  userId               String     @unique
+  user                 User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId     String?    @unique
+  razorpayCustomerId   String?    @unique
+  subscriptionId       String?    @unique
+  status               String     // "ACTIVE", "CANCELED", "PAST_DUE"
+  plan                 PlanType   @default(FREE)
+  currentPeriodEnd     DateTime
+}
+
+model WaterLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  amountMl  Int
+
+  @@unique([userId, date])
+}
+
+model DailyNutritionLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  calories  Float    @default(0)
+  protein   Float    @default(0)
+  carbs     Float    @default(0)
+  fats      Float    @default(0)
+
+  @@unique([userId, date])
+}

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitCore AI - Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#a9acae",
+                        "outline-variant": "#3d4a3d",
+                        "on-primary-fixed-variant": "#005321",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-tertiary-container": "#3d4042",
+                        "outline": "#869585",
+                        "on-secondary": "#002e6a",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary-fixed": "#191c1e",
+                        "inverse-primary": "#006e2f",
+                        "surface-container-highest": "#273647",
+                        "on-secondary-container": "#e6ecff",
+                        "on-secondary-fixed": "#001a42",
+                        "secondary-fixed": "#d8e2ff",
+                        "secondary-container": "#0566d9",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004395",
+                        "inverse-surface": "#d4e4fa",
+                        "on-surface": "#d4e4fa",
+                        "on-background": "#d4e4fa",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "inverse-on-surface": "#233143",
+                        "surface-container-high": "#1c2b3c",
+                        "surface-variant": "#273647",
+                        "surface-dim": "#051424",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-container-lowest": "#010f1f",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-fixed": "#6bff8f",
+                        "background": "#051424",
+                        "secondary": "#adc6ff",
+                        "tertiary": "#c5c7c9",
+                        "surface-tint": "#4ae176",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-primary-container": "#004b1e",
+                        "on-tertiary": "#2d3133",
+                        "surface-container": "#122131",
+                        "primary": "#4be277",
+                        "on-primary": "#003915",
+                        "surface": "#051424",
+                        "on-surface-variant": "#bccbb9",
+                        "on-primary-fixed": "#002109",
+                        "tertiary-fixed-dim": "#c4c7c9"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "safe-area-bottom": "34px",
+                        "gutter": "16px",
+                        "screen-padding": "20px",
+                        "stack-md": "16px"
+                    },
+                    fontFamily: {
+                        "section-sm": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "label-xs": ["Hanken Grotesk"],
+                        "hero-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    fontSize: {
+                        "section-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+                        "title-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "label-xs": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "500" }],
+                        "hero-lg": ["34px", { lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-md": ["15px", { lineHeight: "22px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        
+        /* Premium Glass Card Base */
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Springy interactions */
+        .btn-spring {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-spring:active {
+            transform: scale(0.96);
+        }
+
+        /* Custom Scrollbar for dense lists */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Desktop Sidebar Drawer (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col w-64 h-screen bg-surface-container-low border-r border-white/5 z-30 shrink-0">
+<div class="p-6 h-16 flex items-center border-b border-white/5">
+<span class="font-hero-lg text-[24px] text-primary tracking-tighter">FitCore Admin</span>
+</div>
+<nav class="flex-1 overflow-y-auto p-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary font-label-xs" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 text-outline transition-colors font-label-xs" href="#">
+<span class="material-symbols-outlined">group</span>
+                User Management
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 text-outline transition-colors font-label-xs" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+                Workout Data
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 text-outline transition-colors font-label-xs" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Billing &amp; MRR
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 text-outline transition-colors font-label-xs" href="#">
+<span class="material-symbols-outlined">security</span>
+                Moderation
+            </a>
+</nav>
+<div class="p-4 border-t border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-bright flex items-center justify-center text-primary font-bold">
+                    SA
+                </div>
+<div>
+<div class="font-label-xs text-on-surface">Super Admin</div>
+<div class="font-label-xs text-outline text-[10px]">Online</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen relative w-full overflow-hidden">
+<!-- TopAppBar (from JSON) -->
+<header class="bg-surface/80 backdrop-blur-xl border-b border-white/10 docked full-width top-0 flex justify-between items-center px-screen-padding h-16 w-full z-40 shrink-0">
+<button class="text-primary hover:opacity-80 scale-95 transition-transform duration-200 md:hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<div class="hidden md:flex items-center gap-2">
+<span class="font-title-md text-on-surface">Platform Overview</span>
+<span class="bg-primary/20 text-primary px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">Live</span>
+</div>
+<h1 class="font-hero-lg text-hero-lg text-primary tracking-tighter md:hidden">FitCore AI</h1>
+<button class="text-primary hover:opacity-80 scale-95 transition-transform duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</button>
+</header>
+<!-- Scrollable Canvas -->
+<div class="flex-1 overflow-y-auto p-screen-padding space-y-stack-lg pb-safe-area-bottom">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Dashboard</h2>
+<p class="font-body-md text-outline">Real-time metrics and system health.</p>
+</div>
+<button class="h-[56px] px-6 bg-primary-container text-on-primary-container rounded-xl font-label-xs flex items-center justify-center gap-2 btn-spring">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                    Export CSV
+                </button>
+</div>
+<!-- Bento Grid - Top Row -->
+<div class="grid grid-cols-2 lg:grid-cols-6 gap-gutter">
+<!-- Stats Grid 2x3 (Spans 4 cols on large screens) -->
+<div class="col-span-2 lg:col-span-4 grid grid-cols-2 md:grid-cols-3 gap-gutter">
+<!-- Total Users -->
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-xs text-outline group-hover:text-tertiary-fixed transition-colors">Total Users</span>
+<span class="material-symbols-outlined text-outline text-[18px]">group</span>
+</div>
+<div>
+<div class="font-hero-lg text-[28px] text-on-surface leading-none mb-1">1.2M</div>
+<div class="font-label-xs text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +5.2%
+                            </div>
+</div>
+</div>
+<!-- DAU -->
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-xs text-outline group-hover:text-tertiary-fixed transition-colors">DAU</span>
+<span class="material-symbols-outlined text-outline text-[18px]">directions_run</span>
+</div>
+<div>
+<div class="font-hero-lg text-[28px] text-on-surface leading-none mb-1">482K</div>
+<div class="font-label-xs text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +2.1%
+                            </div>
+</div>
+</div>
+<!-- MAU -->
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-xs text-outline group-hover:text-tertiary-fixed transition-colors">MAU</span>
+<span class="material-symbols-outlined text-outline text-[18px]">event</span>
+</div>
+<div>
+<div class="font-hero-lg text-[28px] text-on-surface leading-none mb-1">940K</div>
+<div class="font-label-xs text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +8.4%
+                            </div>
+</div>
+</div>
+<!-- MRR -->
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-xs text-outline group-hover:text-tertiary-fixed transition-colors">MRR</span>
+<span class="material-symbols-outlined text-outline text-[18px]">payments</span>
+</div>
+<div>
+<div class="font-hero-lg text-[28px] text-on-surface leading-none mb-1">$2.4M</div>
+<div class="font-label-xs text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12%
+                            </div>
+</div>
+</div>
+<!-- Churn -->
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-xs text-outline group-hover:text-tertiary-fixed transition-colors">Churn Rate</span>
+<span class="material-symbols-outlined text-outline text-[18px]">person_remove</span>
+</div>
+<div>
+<div class="font-hero-lg text-[28px] text-on-surface leading-none mb-1">1.2%</div>
+<div class="font-label-xs text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +0.1%
+                            </div>
+</div>
+</div>
+<!-- NPS -->
+<div class="glass-card rounded-xl p-5 flex flex-col justify-between hover:bg-white/5 transition-colors group relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-50"></div>
+<div class="flex items-center justify-between mb-4 relative z-10">
+<span class="font-label-xs text-outline group-hover:text-tertiary-fixed transition-colors">NPS Score</span>
+<span class="material-symbols-outlined text-primary text-[18px]">favorite</span>
+</div>
+<div class="relative z-10">
+<div class="font-hero-lg text-[28px] text-on-surface leading-none mb-1">74</div>
+<div class="font-label-xs text-primary flex items-center gap-1">
+                                Top Tier
+                            </div>
+</div>
+</div>
+</div>
+<!-- Server Health & Alerts (Spans 2 cols on large) -->
+<div class="col-span-2 lg:col-span-2 glass-card rounded-xl p-5 flex flex-col gap-4">
+<h3 class="font-section-sm text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        System Health
+                    </h3>
+<div class="grid grid-cols-3 gap-2 mt-2">
+<!-- CPU Ring -->
+<div class="flex flex-col items-center justify-center gap-2">
+<div class="relative w-16 h-16">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-white/10" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path class="text-primary transition-all duration-1000 ease-out" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="45, 100" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-xs text-on-surface">45%</div>
+</div>
+<span class="font-label-xs text-outline text-[10px] uppercase">CPU</span>
+</div>
+<!-- Mem Ring -->
+<div class="flex flex-col items-center justify-center gap-2">
+<div class="relative w-16 h-16">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-white/10" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path class="text-secondary transition-all duration-1000 ease-out" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="72, 100" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-xs text-on-surface">72%</div>
+</div>
+<span class="font-label-xs text-outline text-[10px] uppercase">MEM</span>
+</div>
+<!-- DB Ring -->
+<div class="flex flex-col items-center justify-center gap-2">
+<div class="relative w-16 h-16">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-white/10" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<path class="text-primary transition-all duration-1000 ease-out" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="12, 100" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-label-xs text-on-surface">12ms</div>
+</div>
+<span class="font-label-xs text-outline text-[10px] uppercase">DB I/O</span>
+</div>
+</div>
+<div class="mt-auto bg-error-container/20 border border-error/20 rounded-lg p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-error text-[18px] mt-0.5">warning</span>
+<div>
+<div class="font-label-xs text-error font-bold">API Rate Limit Approaching</div>
+<div class="font-body-md text-[11px] text-error/80 mt-1">Stripe webhooks experiencing high latency.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Complex Layout Area -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Growth Chart & Data Table Column (Spans 2 cols) -->
+<div class="lg:col-span-2 space-y-gutter flex flex-col">
+<!-- Dual Axis Line Chart Mockup -->
+<div class="glass-card rounded-xl p-5 h-[300px] flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-section-sm text-on-surface">User Growth vs Revenue</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 font-label-xs text-outline text-[10px]">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Users
+                                </div>
+<div class="flex items-center gap-2 font-label-xs text-outline text-[10px]">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Rev
+                                </div>
+</div>
+</div>
+<!-- Abstract Chart Visualization -->
+<div class="flex-1 relative border-l border-b border-white/10 w-full mt-2 overflow-hidden">
+<!-- Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-b border-white/5 w-full h-0"></div>
+<div class="border-b border-white/5 w-full h-0"></div>
+<div class="border-b border-white/5 w-full h-0"></div>
+<div class="border-b border-white/5 w-full h-0"></div>
+</div>
+<!-- SVG Paths -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Users Line (Primary) -->
+<path d="M0,90 Q20,80 40,60 T80,30 T100,10" fill="none" stroke="#4be277" stroke-linecap="round" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<!-- Revenue Line (Secondary) -->
+<path d="M0,95 Q30,85 50,70 T80,40 T100,20" fill="none" stroke="#adc6ff" stroke-dasharray="4,4" stroke-linecap="round" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<!-- Area gradient under primary -->
+<path d="M0,90 Q20,80 40,60 T80,30 T100,10 L100,100 L0,100 Z" fill="url(#chartGradient)" opacity="0.1"></path>
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4be277"></stop>
+<stop offset="100%" stop-color="transparent"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between mt-2 font-label-xs text-outline text-[10px]">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+</div>
+</div>
+<!-- Recent Signups Table -->
+<div class="glass-card rounded-xl overflow-hidden flex-1 flex flex-col">
+<div class="p-5 border-b border-white/5 flex justify-between items-center">
+<h3 class="font-section-sm text-on-surface">Recent Signups</h3>
+<button class="font-label-xs text-primary hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white/5 border-b border-white/10">
+<th class="p-4 font-label-xs text-outline font-medium">User</th>
+<th class="p-4 font-label-xs text-outline font-medium">Plan</th>
+<th class="p-4 font-label-xs text-outline font-medium">Location</th>
+<th class="p-4 font-label-xs text-outline font-medium">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover bg-surface-bright" data-alt="A small circular avatar showing a professional headshot of a person with short hair, lit by soft studio lighting against a dark gray background, highly detailed and realistic, fitting a premium UI context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWc7Qd3xzS6_P5DsQ8y1sTe7SgAb0C82xX0phapqRtnA-8_NUE5-8YEYkP7nFTIp3TcoqMQ-L5XlSLbRV2xPbi9TvxtxayPl7h0cXp-uouz-_hv3BtlAoxvZvLj04ATJFG85M1vfHTSaN5aAE3qzP0r4b5ouQ8pOuyMhW7bPt85-3KRlhrzNE7nj438jeO9_9zU3aBN3A9YoF1393kBqKejBSp7At31T6v0h_cjIq-AkaIRjhRnPUjwGZWNTHTQl4ERU22iC8amHZM"/>
+<div>
+<div class="font-label-xs text-on-surface text-[13px]">Sarah Jenkins</div>
+<div class="font-body-md text-[11px] text-outline">sarah.j@example.com</div>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center h-[24px] px-2 rounded-full border border-primary/30 bg-primary/10 text-primary font-label-xs text-[10px] uppercase">Pro Annual</span>
+</td>
+<td class="p-4 font-label-xs text-on-surface">United States</td>
+<td class="p-4">
+<span class="w-2 h-2 rounded-full bg-primary inline-block mr-1"></span>
+<span class="font-label-xs text-outline">Active</span>
+</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover bg-surface-bright" data-alt="A small circular avatar showing a casual portrait of a man wearing a fitness jacket, outdoors in soft morning light, high contrast, vibrant yet moody color grading suited for a dark UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWqSSJD032X3tEDzqc0sCUvzDSu54dei4M9kMW-jS6a3hulz7pP9a9xgttjV49TXHyNgmxrGzR-04YPSSQ_DIp9yrRbLC-i6ktOUPJBftwdXVPb3_apRHafn429gZHBJqSoaVpukERrLAxYSluWY1aoTiPNURbR187gPERN-B47luMNp3VYlWm5DlYfCN2cnufGEA6bZbH8JE0VB-Lc_A5vbbjDEIiSeJhJkjrVAuPmEa-knwag4Ggh9LyW8igi8ruiTbEe1Nk0ttl"/>
+<div>
+<div class="font-label-xs text-on-surface text-[13px]">Marcus Vance</div>
+<div class="font-body-md text-[11px] text-outline">mvance88@mail.com</div>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center h-[24px] px-2 rounded-full border border-white/10 bg-white/5 text-outline font-label-xs text-[10px] uppercase">Free Tier</span>
+</td>
+<td class="p-4 font-label-xs text-on-surface">United Kingdom</td>
+<td class="p-4">
+<span class="w-2 h-2 rounded-full bg-primary inline-block mr-1"></span>
+<span class="font-label-xs text-outline">Active</span>
+</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 border border-secondary/30 flex items-center justify-center text-secondary font-bold text-[10px]">
+                                                    AL
+                                                </div>
+<div>
+<div class="font-label-xs text-on-surface text-[13px]">Alena L.</div>
+<div class="font-body-md text-[11px] text-outline">alena.fit@studio.co</div>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center h-[24px] px-2 rounded-full border border-primary/30 bg-primary/10 text-primary font-label-xs text-[10px] uppercase">Pro Monthly</span>
+</td>
+<td class="p-4 font-label-xs text-on-surface">Germany</td>
+<td class="p-4">
+<span class="w-2 h-2 rounded-full bg-outline inline-block mr-1"></span>
+<span class="font-label-xs text-outline">Pending</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Flagged Content Queue Sidebar (Spans 1 col) -->
+<div class="glass-card rounded-xl flex flex-col h-full max-h-[800px]">
+<div class="p-5 border-b border-white/5 flex justify-between items-center bg-surface-container-high/30">
+<h3 class="font-section-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[20px]">flag</span>
+                            Moderation Queue
+                        </h3>
+<span class="bg-error/20 text-error px-2 py-0.5 rounded-full text-[10px] font-bold">12 Action</span>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<!-- Queue Item 1 -->
+<div class="bg-surface-container-low border border-white/5 rounded-lg p-4 space-y-3">
+<div class="flex justify-between items-start gap-2">
+<div class="font-label-xs text-on-surface leading-tight text-[13px]">"Extreme Diet Plan for rapid loss"</div>
+<span class="bg-error/10 text-error px-1.5 py-0.5 rounded text-[9px] uppercase border border-error/20 whitespace-nowrap">Medical Risk</span>
+</div>
+<div class="text-[11px] font-body-md text-outline line-clamp-2">
+                                User published a workout and nutrition routine that violates our community guidelines regarding safe caloric deficits and extreme exhaustion training.
+                            </div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<span class="font-label-xs text-[10px] text-outline">By @fit_guru_99</span>
+<div class="flex gap-2">
+<button class="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors text-on-surface" title="Review">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+</button>
+<button class="w-7 h-7 rounded-full bg-error/10 flex items-center justify-center hover:bg-error/20 transition-colors text-error" title="Take Down">
+<span class="material-symbols-outlined text-[14px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Queue Item 2 -->
+<div class="bg-surface-container-low border border-white/5 rounded-lg p-4 space-y-3">
+<div class="flex justify-between items-start gap-2">
+<div class="font-label-xs text-on-surface leading-tight text-[13px]">Spam Profile Detected: BotNet_Alpha</div>
+<span class="bg-secondary/10 text-secondary px-1.5 py-0.5 rounded text-[9px] uppercase border border-secondary/20 whitespace-nowrap">Auto-Flag</span>
+</div>
+<div class="text-[11px] font-body-md text-outline line-clamp-2">
+                                System detected irregular API requests and mass-following behavior from this node matching known spam signatures.
+                            </div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<span class="font-label-xs text-[10px] text-outline">System Alert</span>
+<div class="flex gap-2">
+<button class="px-3 h-7 rounded bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors text-on-surface font-label-xs text-[10px]">
+                                        Dismiss
+                                    </button>
+<button class="px-3 h-7 rounded bg-error/10 flex items-center justify-center hover:bg-error/20 transition-colors text-error font-label-xs text-[10px]">
+                                        Ban IP
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Queue Item 3 -->
+<div class="bg-surface-container-low border border-white/5 rounded-lg p-4 space-y-3">
+<div class="flex justify-between items-start gap-2">
+<div class="font-label-xs text-on-surface leading-tight text-[13px]">Inappropriate Gym Selfie Upload</div>
+<span class="bg-error/10 text-error px-1.5 py-0.5 rounded text-[9px] uppercase border border-error/20 whitespace-nowrap">NSFW Risk</span>
+</div>
+<div class="relative w-full h-24 rounded-lg overflow-hidden border border-white/10 mb-2">
+<img class="w-full h-full object-cover blur-md scale-110" data-alt="A blurred, placeholder representation of a flagged image, showing vague shapes of a person in a gym setting with low lighting, intentionally obscured and low detail to represent moderated content." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAisuvF7OBubYafSjY9LjATPNie2SyxaPYnhjXQyBnHL6OmFZJOYFoezdhUt--coqQq8UZ0mbc60NoTVZ1fNmb1cergwFXEmiVtHqhYg0P77REdlp6JzJdDZ8zAILSsfbGqIcQa44WPLiJ2Pbv7uNEOM142DaSetaaCgATPORGqET2J-NADYaDJ8npQuUEtEJt79oGuvGmbyJkMGYAxXQPTf-b5esGEs8DPEEnxKSEhAuG98MZy9yWRSf_IT2be-ezf2mV_34Qxw1n"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/50 text-[32px] drop-shadow-md">visibility_off</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<span class="font-label-xs text-[10px] text-outline">User Reported (x4)</span>
+<div class="flex gap-2">
+<button class="w-7 h-7 rounded-full bg-error/10 flex items-center justify-center hover:bg-error/20 transition-colors text-error" title="Delete">
+<span class="material-symbols-outlined text-[14px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-white/5 bg-surface-container-highest/20">
+<button class="w-full py-2 bg-white/5 hover:bg-white/10 rounded-lg text-on-surface font-label-xs transition-colors border border-white/10">
+                            Go to Moderation Hub
+                        </button>
+</div>
+</div>
+</div>
+<!-- Bottom padding spacer for safe area -->
+<div class="h-8 w-full"></div>
+</div>
+</main>
+</body></html>

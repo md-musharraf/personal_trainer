@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gym Owner Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Scrollbar for horizontal lists */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<!-- Tailwind CSS with specific configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#a9acae",
+                        "outline-variant": "#3d4a3d",
+                        "on-primary-fixed-variant": "#005321",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-tertiary-container": "#3d4042",
+                        "outline": "#869585",
+                        "on-secondary": "#002e6a",
+                        "surface-bright": "#2c3a4c",
+                        "on-tertiary-fixed": "#191c1e",
+                        "inverse-primary": "#006e2f",
+                        "surface-container-highest": "#273647",
+                        "on-secondary-container": "#e6ecff",
+                        "on-secondary-fixed": "#001a42",
+                        "secondary-fixed": "#d8e2ff",
+                        "secondary-container": "#0566d9",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004395",
+                        "inverse-surface": "#d4e4fa",
+                        "on-surface": "#d4e4fa",
+                        "on-background": "#d4e4fa",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "inverse-on-surface": "#233143",
+                        "surface-container-high": "#1c2b3c",
+                        "surface-variant": "#273647",
+                        "surface-dim": "#051424",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "primary-container": "#22c55e",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#0d1c2d",
+                        "surface-container-lowest": "#010f1f",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "primary-fixed": "#6bff8f",
+                        "background": "#051424",
+                        "secondary": "#adc6ff",
+                        "tertiary": "#c5c7c9",
+                        "surface-tint": "#4ae176",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-primary-container": "#004b1e",
+                        "on-tertiary": "#2d3133",
+                        "surface-container": "#122131",
+                        "primary": "#4be277",
+                        "on-primary": "#003915",
+                        "surface": "#051424",
+                        "on-surface-variant": "#bccbb9",
+                        "on-primary-fixed": "#002109",
+                        "tertiary-fixed-dim": "#c4c7c9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "safe-area-bottom": "34px",
+                        "gutter": "16px",
+                        "screen-padding": "20px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "section-sm": ["Hanken Grotesk"],
+                        "title-md": ["Hanken Grotesk"],
+                        "label-xs": ["Hanken Grotesk"],
+                        "hero-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "section-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "title-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "hero-lg": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased selection:bg-primary/30">
+<!-- TopAppBar -->
+<!-- JSON Specs applied: type: small, headline: FitCore AI, style_component_shape: docked full-width top-0, style_shell_layout: flex justify-between items-center px-screen-padding h-16 w-full z-40, style_bg_color: bg-surface/80 backdrop-blur-xl, style_separation_logic: border-b border-white/10 -->
+<header class="fixed top-0 flex justify-between items-center px-screen-padding h-16 w-full z-40 bg-surface/80 backdrop-blur-xl border-b border-white/10">
+<button aria-label="Back" class="material-symbols-outlined text-outline hover:opacity-80 scale-95 transition-transform duration-200">arrow_back</button>
+<h1 class="font-hero-lg text-hero-lg text-primary tracking-tighter">FitCore AI</h1>
+<button aria-label="Settings" class="material-symbols-outlined text-outline hover:opacity-80 scale-95 transition-transform duration-200">settings</button>
+</header>
+<!-- Main Content Area -->
+<!-- Padding adjusted for top and bottom nav bars -->
+<main class="pt-20 pb-[120px] px-screen-padding space-y-stack-lg max-w-5xl mx-auto">
+<!-- Header Section -->
+<section class="space-y-stack-sm">
+<h2 class="font-title-md text-title-md text-on-surface">Dashboard Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Live metrics for Metro Gym</p>
+</section>
+<!-- Business Metrics Header (Bento Grid) -->
+<section class="grid grid-cols-2 gap-gutter">
+<!-- Members -->
+<div class="bg-surface-container-high/60 backdrop-blur-md border border-white/10 rounded-xl p-4 flex flex-col justify-between h-[100px] hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Members</span>
+</div>
+<div class="font-hero-lg text-hero-lg text-on-surface">1,240</div>
+</div>
+<!-- Active Today -->
+<div class="bg-surface-container-high/60 backdrop-blur-md border border-white/10 rounded-xl p-4 flex flex-col justify-between h-[100px] hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">directions_run</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Active</span>
+</div>
+<div class="font-hero-lg text-hero-lg text-primary">87</div>
+</div>
+<!-- Revenue (Full width in mobile) -->
+<div class="col-span-2 bg-gradient-to-br from-surface-container-highest to-surface-container-low border border-primary/20 rounded-xl p-5 flex items-end justify-between relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
+<div class="flex flex-col gap-1 z-10">
+<div class="flex items-center gap-2 text-primary/80">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wider">MRR</span>
+</div>
+<div class="font-hero-lg text-hero-lg text-white">$42,500</div>
+<div class="text-xs text-primary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +5.2% this month
+                    </div>
+</div>
+<!-- Mini sparkline simulation -->
+<div class="w-32 h-12 z-10 opacity-70">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 30">
+<path class="text-primary" d="M0,30 C20,25 30,15 50,20 C70,25 80,5 100,0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0,30 C20,25 30,15 50,20 C70,25 80,5 100,0 L100,30 L0,30 Z" fill="url(#grad)" opacity="0.3"></path>
+<defs>
+<lineargradient id="grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4be277" stop-opacity="1"></stop>
+<stop offset="100%" stop-color="#4be277" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+</section>
+<!-- Charts Area -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Revenue Line Chart Container -->
+<div class="bg-surface-container-high/40 backdrop-blur-xl border border-white/5 rounded-xl p-5">
+<h3 class="font-section-sm text-section-sm mb-4 text-on-surface">Revenue Trend</h3>
+<div class="h-40 w-full relative flex items-end">
+<!-- Axes -->
+<div class="absolute inset-0 border-b border-l border-white/10"></div>
+<!-- Mock Line Chart -->
+<svg class="w-full h-full pb-1 pl-1" preserveaspectratio="none" viewbox="0 0 400 150">
+<polyline fill="none" points="0,140 50,120 100,130 150,90 200,100 250,60 300,70 350,30 400,20" stroke="#4be277" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
+<!-- Data points -->
+<circle cx="350" cy="30" fill="#051424" r="4" stroke="#4be277" stroke-width="2"></circle>
+<circle cx="400" cy="20" fill="#051424" r="4" stroke="#4be277" stroke-width="2"></circle>
+</svg>
+</div>
+</div>
+<!-- Membership Breakdown Donut Chart Container -->
+<div class="bg-surface-container-high/40 backdrop-blur-xl border border-white/5 rounded-xl p-5 flex flex-col items-center justify-center">
+<h3 class="font-section-sm text-section-sm mb-4 text-on-surface self-start w-full">Plans</h3>
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background ring -->
+<circle cx="50" cy="50" fill="none" r="40" stroke="rgba(255,255,255,0.05)" stroke-width="12"></circle>
+<!-- Segment 1: Pro (60%) -->
+<circle cx="50" cy="50" fill="none" r="40" stroke="#4be277" stroke-dasharray="251.2" stroke-dashoffset="100.48" stroke-width="12"></circle>
+<!-- Segment 2: Basic (30%) - Starts where Segment 1 ends -->
+<circle cx="50" cy="50" fill="none" r="40" stroke="#adc6ff" stroke-dasharray="251.2" stroke-dashoffset="175.84" stroke-width="12" transform="rotate(216 50 50)"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="font-section-sm text-section-sm">60%</span>
+<span class="text-[10px] text-on-surface-variant">Pro</span>
+</div>
+</div>
+<div class="flex gap-4 mt-4 w-full justify-center">
+<div class="flex items-center gap-1 text-xs"><div class="w-2 h-2 rounded-full bg-primary"></div>Pro</div>
+<div class="flex items-center gap-1 text-xs"><div class="w-2 h-2 rounded-full bg-secondary"></div>Basic</div>
+<div class="flex items-center gap-1 text-xs"><div class="w-2 h-2 rounded-full bg-surface-variant"></div>Trial</div>
+</div>
+</div>
+</section>
+<!-- Equipment Usage Heatmap Widget -->
+<section class="bg-surface-container-high/60 backdrop-blur-md border border-white/10 rounded-xl p-5">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-section-sm text-section-sm text-on-surface">Equipment Heatmap</h3>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">fitness_center</span>
+</div>
+<!-- Mock Grid 7 columns (days) x 4 rows (zones/equipment types) -->
+<div class="grid grid-cols-7 gap-2">
+<!-- Row 1: Cardio -->
+<div class="col-span-7 text-[10px] text-on-surface-variant mb-1">Cardio Zone</div>
+<div class="w-full aspect-square rounded bg-primary/80"></div>
+<div class="w-full aspect-square rounded bg-primary/90"></div>
+<div class="w-full aspect-square rounded bg-primary/40"></div>
+<div class="w-full aspect-square rounded bg-primary/20"></div>
+<div class="w-full aspect-square rounded bg-primary/60"></div>
+<div class="w-full aspect-square rounded bg-primary/100"></div>
+<div class="w-full aspect-square rounded bg-primary/70"></div>
+<!-- Row 2: Weights -->
+<div class="col-span-7 text-[10px] text-on-surface-variant mb-1 mt-2">Free Weights</div>
+<div class="w-full aspect-square rounded bg-secondary/70"></div>
+<div class="w-full aspect-square rounded bg-secondary/80"></div>
+<div class="w-full aspect-square rounded bg-secondary/90"></div>
+<div class="w-full aspect-square rounded bg-secondary/50"></div>
+<div class="w-full aspect-square rounded bg-secondary/40"></div>
+<div class="w-full aspect-square rounded bg-secondary/80"></div>
+<div class="w-full aspect-square rounded bg-secondary/60"></div>
+</div>
+</section>
+<!-- Staff Management List -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-section-sm text-section-sm text-on-surface">Staff on Duty</h3>
+<button class="text-primary font-label-xs text-label-xs">View All</button>
+</div>
+<div class="flex space-x-4 overflow-x-auto hide-scrollbar pb-2 snap-x">
+<!-- Trainer Card 1 -->
+<div class="min-w-[140px] bg-surface-container-high/40 border border-white/5 rounded-xl p-3 flex flex-col items-center text-center snap-start">
+<div class="relative mb-2">
+<img class="w-16 h-16 rounded-full object-cover border-2 border-primary/30" data-alt="A professional portrait of an athletic male gym trainer in his 30s. He is wearing a sleek, dark technical fitness shirt. The lighting is moody and high-contrast, set in a modern gym environment with subtle neon green accents in the background. High resolution, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJwznIDFQiy_SuZp8Y6XFGR9GUZL5KqdjC-vXbWaIBhKkvHrTVWB-phTKjRjEWml4yfTLxl4CC_SPy7mCbRCP0mBLd0Uq0-xnhezKwEXJgByYeq65thbllRy4TRcjClO4hDML2p8T1-nyt9lGA3SC8sqlalwkxH9gEX8WM6tI78GqfhJ-V2xuAhkQNzVHngkmstmLLSSuG69ilGLXZYLKDpCT0QEmOqW4I2lo3iMZJxq6fx1Hqgc9Ivc1WB1zGAaEefmRd7kDyJx1h"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-primary border-2 border-surface-container-high rounded-full"></div>
+</div>
+<span class="font-section-sm text-section-sm text-on-surface text-[14px]">Marcus T.</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Lead Coach</span>
+</div>
+<!-- Trainer Card 2 -->
+<div class="min-w-[140px] bg-surface-container-high/40 border border-white/5 rounded-xl p-3 flex flex-col items-center text-center snap-start">
+<div class="relative mb-2">
+<img class="w-16 h-16 rounded-full object-cover border-2 border-secondary/30" data-alt="A professional portrait of a fit female yoga instructor in her 20s. She is wearing dark, premium athletic wear. The lighting is cinematic, illuminating her face clearly against a dark, out-of-focus modern studio background. Cool, sophisticated aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA67hKlQh7KrQzMso-JDpBq83nPPX_LSDvnCEQZ339kcnqmdR0xFdSjFqQmgvM1xvl02zsZCLlAC6N-_-cJhhI1k60bAkjPUQFPq20jTpds59eDV7jUUlAjsUgDAfWadVGcYby0ytAirQ0b6gAVqGy84VMPDdbr0h1BHGWXc1Qz6EwMOol8YqrEpuNtl6mRbGQ2KQMzGclZfQ-42ZugWBGBjQ-s4BfwWhIotw1qUaST9vtzMYleE9ZftifRdYh2ryze_R9YSNVIxOFe"/>
+<div class="absolute bottom-0 right-0 w-4 h-4 bg-primary border-2 border-surface-container-high rounded-full"></div>
+</div>
+<span class="font-section-sm text-section-sm text-on-surface text-[14px]">Elena R.</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Yoga Studio</span>
+</div>
+<!-- Trainer Card 3 -->
+<div class="min-w-[140px] bg-surface-container-high/40 border border-white/5 rounded-xl p-3 flex flex-col items-center text-center snap-start">
+<div class="relative mb-2">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center border-2 border-white/10 text-on-surface-variant material-symbols-outlined text-2xl">
+                            person_add
+                        </div>
+</div>
+<span class="font-section-sm text-section-sm text-on-surface text-[14px] mt-1">Assign Shift</span>
+</div>
+</div>
+</section>
+<!-- Announcement Composer -->
+<section class="bg-surface-container-high/60 border border-white/10 rounded-xl p-4">
+<h3 class="font-section-sm text-section-sm text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">campaign</span> Broadcast
+            </h3>
+<textarea class="w-full bg-surface/50 border border-white/10 rounded-lg p-3 text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-none font-body-md text-body-md h-24 mb-3" placeholder="Write an announcement to all members..."></textarea>
+<div class="flex justify-end gap-2">
+<button class="px-4 py-2 rounded-lg font-label-xs text-label-xs border border-white/10 text-on-surface hover:bg-white/5 transition-colors">Drafts</button>
+<button class="px-5 py-2 rounded-lg font-label-xs text-label-xs bg-primary text-black hover:scale-[0.98] transition-transform font-bold">Send Push</button>
+</div>
+</section>
+<!-- Facility Management Links -->
+<section class="space-y-2">
+<h3 class="font-section-sm text-section-sm text-on-surface mb-3">Facility Operations</h3>
+<a class="flex items-center justify-between p-4 bg-surface-container-highest/50 border border-white/5 rounded-xl hover:bg-surface-container-highest transition-colors" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">Inventory</div>
+<div class="font-label-xs text-label-xs text-on-surface-variant">Supplies & Retail</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-highest/50 border border-white/5 rounded-xl hover:bg-surface-container-highest transition-colors" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-error">
+<span class="material-symbols-outlined">build</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">Maintenance</div>
+<div class="font-label-xs text-label-xs text-error">2 Tickets Open</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+</section>
+</main>
+<!-- BottomNavBar -->
+<!-- JSON Specs applied: label_texts: ["Home", ...], icons: ["home", ...], Active navigation mapped to Home index 0, shape: fixed bottom-0 w-full h-[83px] z-50, style_bg_color: bg-surface-container-low/95 backdrop-blur-xl -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe-area-bottom h-[83px] z-50 bg-surface-container-low/95 backdrop-blur-xl border-t border-white/10 md:hidden">
+<!-- Tab 1: Home (ACTIVE) -->
+<button class="flex flex-col items-center justify-center text-primary font-bold scale-95 transition-all duration-300 ease-out hover:text-primary-fixed">
+<span class="material-symbols-outlined icon-fill mb-1 text-[24px]">home</span>
+<span class="font-label-xs text-label-xs">Home</span>
+</button>
+<!-- Tab 2: Workout -->
+<button class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined mb-1 text-[24px]">fitness_center</span>
+<span class="font-label-xs text-label-xs">Workout</span>
+</button>
+<!-- Tab 3: Nutrition -->
+<button class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined mb-1 text-[24px]">gleaf</span>
+<span class="font-label-xs text-label-xs">Nutrition</span>
+</button>
+<!-- Tab 4: Progress -->
+<button class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined mb-1 text-[24px]">monitoring</span>
+<span class="font-label-xs text-label-xs">Progress</span>
+</button>
+<!-- Tab 5: Profile -->
+<button class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out">
+<span class="material-symbols-outlined mb-1 text-[24px]">person</span>
+<span class="font-label-xs text-label-xs">Profile</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitCore AI - Progress Photos</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#a9acae",
+                    "outline-variant": "#3d4a3d",
+                    "on-primary-fixed-variant": "#005321",
+                    "tertiary-fixed": "#e0e3e5",
+                    "on-tertiary-container": "#3d4042",
+                    "outline": "#869585",
+                    "on-secondary": "#002e6a",
+                    "surface-bright": "#2c3a4c",
+                    "on-tertiary-fixed": "#191c1e",
+                    "inverse-primary": "#006e2f",
+                    "surface-container-highest": "#273647",
+                    "on-secondary-container": "#e6ecff",
+                    "on-secondary-fixed": "#001a42",
+                    "secondary-fixed": "#d8e2ff",
+                    "secondary-container": "#0566d9",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#004395",
+                    "inverse-surface": "#d4e4fa",
+                    "on-surface": "#d4e4fa",
+                    "on-background": "#d4e4fa",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "inverse-on-surface": "#233143",
+                    "surface-container-high": "#1c2b3c",
+                    "surface-variant": "#273647",
+                    "surface-dim": "#051424",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "primary-container": "#22c55e",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-low": "#0d1c2d",
+                    "surface-container-lowest": "#010f1f",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "primary-fixed": "#6bff8f",
+                    "background": "#051424",
+                    "secondary": "#adc6ff",
+                    "tertiary": "#c5c7c9",
+                    "surface-tint": "#4ae176",
+                    "primary-fixed-dim": "#4ae176",
+                    "on-primary-container": "#004b1e",
+                    "on-tertiary": "#2d3133",
+                    "surface-container": "#122131",
+                    "primary": "#4be277",
+                    "on-primary": "#003915",
+                    "surface": "#051424",
+                    "on-surface-variant": "#bccbb9",
+                    "on-primary-fixed": "#002109",
+                    "tertiary-fixed-dim": "#c4c7c9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "stack-lg": "24px",
+                    "stack-sm": "8px",
+                    "safe-area-bottom": "34px",
+                    "gutter": "16px",
+                    "screen-padding": "20px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "section-sm": ["Hanken Grotesk"],
+                    "title-md": ["Hanken Grotesk"],
+                    "label-xs": ["Hanken Grotesk"],
+                    "hero-lg": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "section-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "title-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-xs": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "hero-lg": ["34px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["15px", {"lineHeight": "22px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .slider-handle {
+            touch-action: pan-y;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden pb-safe-area-bottom selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-surface/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-screen-padding h-16">
+<button class="text-primary hover:opacity-80 scale-95 transition-transform duration-200 flex items-center justify-center w-10 h-10 -ml-2 rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-hero-lg text-hero-lg text-primary tracking-tighter">FitCore AI</h1>
+<button class="text-primary hover:opacity-80 scale-95 transition-transform duration-200 flex items-center justify-center w-10 h-10 -mr-2 rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<main class="pt-[88px] pb-[100px] px-screen-padding flex flex-col space-y-stack-lg min-h-screen">
+<!-- Header Section -->
+<div class="flex flex-col space-y-stack-sm">
+<h2 class="font-title-md text-title-md text-on-background">Progress Photos</h2>
+<p class="text-tertiary-container text-body-md">Track your physical transformation.</p>
+</div>
+<!-- Filters & Timeline Scroll Strip -->
+<div class="flex flex-col space-y-stack-md w-full">
+<!-- Timeline (Months) -->
+<div class="flex overflow-x-auto hide-scrollbar space-x-4 pb-2 w-full snap-x">
+<button class="snap-start whitespace-nowrap text-tertiary-container font-label-xs text-label-xs py-1 hover:text-primary transition-colors">Oct '23</button>
+<button class="snap-start whitespace-nowrap text-tertiary-container font-label-xs text-label-xs py-1 hover:text-primary transition-colors">Nov '23</button>
+<button class="snap-start whitespace-nowrap text-tertiary-container font-label-xs text-label-xs py-1 hover:text-primary transition-colors">Dec '23</button>
+<button class="snap-start whitespace-nowrap text-primary font-label-xs text-label-xs py-1 border-b-2 border-primary">Jan '24</button>
+<button class="snap-start whitespace-nowrap text-tertiary-container font-label-xs text-label-xs py-1 hover:text-primary transition-colors">Feb '24</button>
+</div>
+<!-- Muscle Group Chips -->
+<div class="flex overflow-x-auto hide-scrollbar space-x-2 w-full pb-1">
+<button class="flex-shrink-0 h-8 px-4 rounded-full bg-primary/20 border border-primary text-primary font-label-xs text-label-xs flex items-center justify-center transition-all">Full Body</button>
+<button class="flex-shrink-0 h-8 px-4 rounded-full bg-surface-container-highest border border-white/10 text-tertiary-container font-label-xs text-label-xs flex items-center justify-center hover:bg-white/5 transition-all">Front</button>
+<button class="flex-shrink-0 h-8 px-4 rounded-full bg-surface-container-highest border border-white/10 text-tertiary-container font-label-xs text-label-xs flex items-center justify-center hover:bg-white/5 transition-all">Side</button>
+<button class="flex-shrink-0 h-8 px-4 rounded-full bg-surface-container-highest border border-white/10 text-tertiary-container font-label-xs text-label-xs flex items-center justify-center hover:bg-white/5 transition-all">Back</button>
+</div>
+</div>
+<!-- Before / After Split View Toggle (Hero) -->
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-white/10 bg-surface-container-highest shadow-lg select-none" id="comparison-container">
+<!-- After Photo (Base Layer) -->
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A highly detailed cinematic shot of a muscular athletic individual in a dark premium gym environment, dramatic overhead lighting highlighting muscle definition, intense focused mood, neon green light accents in the background, sleek futuristic aesthetic." draggable="false" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzkGmBy6aV9YElGcX915BEpJhwF7VVx0iL8hlWEzlMmAWF5JZGnvy5wa-u50QTcCHVaqguuLVxsDdFMyrmIfqY08QSYR-M_fYNgXg_uKjePuo3V2stFYGkQJNulodLIMcoJPDgb1u58yg741lfw4ZNX0Mx59b5DCZJOtr7Z48PxdmBJG74bLeq6Z1FP4KAwEMTwR0hDawy8ZN49YiPxY1xK-0eGToVboA2-ghoGqnauqoOupoqGdCtEDWwXTLBTGoeBPanz9hU2afU"/>
+<div class="absolute bottom-3 right-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded border border-white/10 z-10">
+<span class="font-label-xs text-label-xs text-primary">Current</span>
+</div>
+<!-- Before Photo (Overlay with clip-path) -->
+<div class="absolute inset-0 w-full h-full overflow-hidden" id="before-image-container" style="clip-path: inset(0 50% 0 0);">
+<img class="absolute inset-0 w-full h-full object-cover max-w-none" data-alt="A highly detailed cinematic shot of an individual at the start of their fitness journey in a dark premium gym environment, softer lighting, neutral expression, moody atmosphere, sleek high-tech fitness facility background." draggable="false" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkAcccsTZu056xjywC1e5MXzx6dyWR-X9P6ZfGvKNphbOR-81ErqeBJQltaEigylpREXoVlX2_jsdDF5F8U0od7rhz11G7QnwIjWeWPIeUMXBvw58T6YVNtKIhwCL9yKk0qnodGPUo4M3uQfX1X_otGMAiC8qTStPMWxZK1NiTvyldQnCmHqEskrXnGLl3mMl7jUz7YWasOXEKhzBdyNvwQkKoboVcjDkL68jHNpnKY4DIY-QHz9pqf05DdcxUatI_9bLY-kFsf9HH" style="width: 100%; height: 100%;"/>
+<div class="absolute bottom-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded border border-white/10 z-10">
+<span class="font-label-xs text-label-xs text-tertiary-container">Oct '23</span>
+</div>
+</div>
+<!-- Drag Slider -->
+<div class="absolute top-0 bottom-0 left-1/2 w-1 bg-primary cursor-ew-resize flex items-center justify-center slider-handle z-20" id="slider-handle" style="transform: translateX(-50%);">
+<div class="w-8 h-8 rounded-full bg-surface border border-primary text-primary flex items-center justify-center shadow-lg pointer-events-none">
+<span class="material-symbols-outlined" style="font-size: 16px;">sync_alt</span>
+</div>
+</div>
+</div>
+<!-- Photo Grid (2 Columns) -->
+<div class="flex flex-col space-y-4">
+<h3 class="font-section-sm text-section-sm text-on-background">Recent Gallery</h3>
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Grid Item 1 -->
+<div class="relative aspect-[3/4] rounded-lg overflow-hidden border border-white/5 bg-surface-container-highest cursor-pointer group" onclick="document.getElementById('photo-modal').classList.remove('hidden')">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A close up detailed shot of sculpted abdominal muscles in dark dramatic gym lighting, high contrast shadows, premium moody athletic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaEUxpstFNxPWBjnH8mVf2szFgBfrrYPQcmsnWc_tTwa1JZdDlPbrCCblIWZLf1_PxQzOF5xtgyNbCNWUrQzNVKQS3SQytUCGbOQmUYI4IDFGdQFey0hNUcw4OpScpU3gUvueElVbd3HzUo2gP5bEkj7jeCG4hJKjaSF_TwC9YOIIoPOCQea-UlH7mwEYBPlAPhjZTRNupMAO63s55DQVVuWJGe5RHCbyIuKHh6co8IOiP--MC7XPXSH5oXkUDaEb8BzODDBhvrhk-"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-2 py-1 rounded border border-white/10 shadow-sm">
+<span class="font-label-xs text-label-xs text-on-background">Jan 15</span>
+</div>
+<!-- Mood icon embedded -->
+<div class="absolute bottom-2 left-2 bg-surface/80 backdrop-blur rounded-full w-6 h-6 flex items-center justify-center">
+<span class="text-xs">🔥</span>
+</div>
+</div>
+<!-- Grid Item 2 -->
+<div class="relative aspect-[3/4] rounded-lg overflow-hidden border border-white/5 bg-surface-container-highest cursor-pointer group" onclick="document.getElementById('photo-modal').classList.remove('hidden')">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A detailed shot of muscular back and shoulders from behind in a high-end dark fitness studio, sharp rim lighting accentuating form, neon green subtle reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWbfPEPA-gT5dJMSh3fe0ZyMIb9k24lDRSJ3ITqt-Hy41ap3BFTDzwvNwaQUaLIku89EhFCZps4pxKhIHmWLDmVyZL_tE8ZhWScRWYzbQH5Kx0gTyNWnq6Akxq1sYpFhUsbDKj8lpwvwsEo8tp_YZcCosb2G3JsllE4iAuaNStoS56TZRAY0NydjuFKFEESyFjE1ZN8pMqY3LD1KVW-1CCaIOVLvK4oMb-HtSiLdOewUJ5JHDYGyKE4RzA00loEgdHuIJYpKHsxs-j"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-2 py-1 rounded border border-white/10 shadow-sm">
+<span class="font-label-xs text-label-xs text-on-background">Jan 08</span>
+</div>
+<div class="absolute bottom-2 left-2 bg-surface/80 backdrop-blur rounded-full w-6 h-6 flex items-center justify-center">
+<span class="text-xs">💪</span>
+</div>
+</div>
+<!-- Grid Item 3 -->
+<div class="relative aspect-[3/4] rounded-lg overflow-hidden border border-white/5 bg-surface-container-highest cursor-pointer group" onclick="document.getElementById('photo-modal').classList.remove('hidden')">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A full body profile shot of an athletic person in dark futuristic workout gear, moody high contrast lighting, premium glossy dark gym floor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1KFUTJ4gwL1939uYTI_3bnLCnnzeX8GqHurkQKkeN0Z-sfdMu-A57XmO7LSGhHcDtxnGxLWiwaqyQwMOJwQ9SIj1RKPJGul66O2ksGn7PRws4xt-YjSt5Yd7SjJntbi_XjQ9theOY6zerVknFKiByvdXYdnw90XJD2ZlI_cWgmXpBIfZHFjnCUy_QDdg-0AHG6Hf7jCfANAOk0xJLSHRCETAdJYrsbjfeKuQ9llmsQ9IWTU5X2L0lSzqSYjFlBtEyDbmXa98Jz8TP"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-2 py-1 rounded border border-white/10 shadow-sm">
+<span class="font-label-xs text-label-xs text-on-background">Jan 01</span>
+</div>
+</div>
+<!-- Grid Item 4 -->
+<div class="relative aspect-[3/4] rounded-lg overflow-hidden border border-white/5 bg-surface-container-highest cursor-pointer group" onclick="document.getElementById('photo-modal').classList.remove('hidden')">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A dramatic low angle shot of an athlete tying their shoes in a dark moody gym environment, intense focus, cinematic lighting, sleek aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyrURG7nvDCtQ3fCFmGCxSyk5tj9yTfWlSgfNF641OqIXDKz12D8qtBzh5o32IwQ30LGIAfMbP4UiQchQOYoglbP6JIbAsiwRFHpqRe_QYY7y5xNAge17y5FNZ7GRzIGOG952TP5rHz1iYlz8OkK1KhWa4VhyANYLcH7FTh3hpa9QSYRhzk1uFlWpcmE-huKNT-HuC1sviEr6yjEgtSOdWi4qke-Bd_KyzfMOpNZ8p6Y_5ASgDsmh8aqviuiIFx2pWIrWqqzvy0Zn-"/>
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-md px-2 py-1 rounded border border-white/10 shadow-sm">
+<span class="font-label-xs text-label-xs text-on-background">Dec 24</span>
+</div>
+<div class="absolute bottom-2 left-2 bg-surface/80 backdrop-blur rounded-full w-6 h-6 flex items-center justify-center">
+<span class="text-xs"> خ_خ </span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Buttons -->
+<!-- AI Coach FAB (Left Contextual) -->
+<button class="fixed bottom-[100px] left-screen-padding w-12 h-12 rounded-full bg-surface-container border border-white/10 shadow-lg flex items-center justify-center text-secondary z-30 hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</button>
+<!-- Add Photo FAB (Right Primary) -->
+<button class="fixed bottom-[100px] right-screen-padding w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_4px_16px_rgba(34,197,94,0.3)] flex items-center justify-center z-30 hover:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-size: 28px;">add_a_photo</span>
+</button>
+<!-- BottomNavBar (From JSON) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe-area-bottom bg-surface-container-low/95 backdrop-blur-xl h-[83px] z-50 border-t border-white/10">
+<div class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out cursor-pointer w-16">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-xs text-label-xs">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out cursor-pointer w-16">
+<span class="material-symbols-outlined mb-1">fitness_center</span>
+<span class="font-label-xs text-label-xs">Workout</span>
+</div>
+<div class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out cursor-pointer w-16">
+<span class="material-symbols-outlined mb-1">gleaf</span>
+<span class="font-label-xs text-label-xs">Nutrition</span>
+</div>
+<!-- Active Tab: Progress -->
+<div class="flex flex-col items-center justify-center text-primary font-bold scale-95 transition-all duration-300 ease-out cursor-pointer w-16">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-label-xs text-label-xs">Progress</span>
+</div>
+<div class="flex flex-col items-center justify-center text-tertiary-container hover:text-primary-fixed scale-95 transition-all duration-300 ease-out cursor-pointer w-16">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-xs text-label-xs">Profile</span>
+</div>
+</nav>
+<!-- Photo Detail Modal (Hidden by default) -->
+<div class="hidden fixed inset-0 z-[60] bg-background/90 backdrop-blur-xl flex flex-col pt-16 px-screen-padding pb-safe-area-bottom opacity-100 transition-opacity duration-300" id="photo-modal">
+<!-- Modal Header -->
+<div class="flex justify-between items-center mb-6">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-background border border-white/10" onclick="document.getElementById('photo-modal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="text-center">
+<h3 class="font-section-sm text-section-sm text-on-background">Jan 15, 2024</h3>
+<p class="font-label-xs text-label-xs text-tertiary-container">185 lbs • 12% BF</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-background border border-white/10">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Modal Image Area -->
+<div class="relative w-full flex-grow rounded-2xl overflow-hidden border border-white/10 bg-surface-container mb-6 flex-shrink min-h-0">
+<img class="absolute inset-0 w-full h-full object-contain bg-black/50" data-alt="A full screen highly detailed portrait of a muscular physique in a dark dramatic high-end gym environment, stark directional lighting creating deep shadows, premium fitness app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz7b94QX3erSfCS7W-AGtH3xgP2IcDiUiv9JgmlflniD5UWaH7_jhMfJ_iyEVnA4FgKR_ZhMEoYZz_EQDO6XoctM--WQpM9kdQK5g-VX_905QyRWj05_svD_FLER-vNbk266qZ2h8tc_bIyfs2DxDuNoAISLLoC_uuk8aannLtpCl-_69nz9XGXbYXThsZKF8u3iBL7bNjmKatTXFzwBi32VBg7P1JXcdZSrbD1tgRf5G4JsUlK0GTMhBDnrgI-oUPBE6jksehnf9G"/>
+<!-- Floating Emoji -->
+<div class="absolute bottom-4 right-4 bg-surface/80 backdrop-blur-lg rounded-full px-3 py-1.5 border border-white/10 flex items-center space-x-2 shadow-lg">
+<span class="text-lg">🔥</span>
+<span class="font-label-xs text-label-xs text-on-background">Feeling Strong</span>
+</div>
+</div>
+<!-- Modal Notes -->
+<div class="bg-surface-container-high border border-white/5 rounded-xl p-4 flex flex-col space-y-2 mb-[100px] flex-shrink-0">
+<div class="flex items-center space-x-2 text-primary">
+<span class="material-symbols-outlined" style="font-size: 18px;">notes</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Trainer Notes</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Visible progress in the lateral deltoids and upper back definition compared to last month. Keep pushing the high-protein macro targets.</p>
+</div>
+</div>
+<!-- Script for Slider Interaction -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('comparison-container');
+            const handle = document.getElementById('slider-handle');
+            const beforeImage = document.getElementById('before-image-container');
+            
+            let isDragging = false;
+
+            const updateSlider = (clientX) => {
+                const rect = container.getBoundingClientRect();
+                let x = clientX - rect.left;
+                
+                // Clamp values between 0 and container width
+                x = Math.max(0, Math.min(x, rect.width));
+                
+                const percentage = (x / rect.width) * 100;
+                
+                handle.style.left = `${percentage}%`;
+                beforeImage.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+            };
+
+            const startDrag = (e) => {
+                isDragging = true;
+            };
+
+            const doDrag = (e) => {
+                if (!isDragging) return;
+                // Prevent scrolling while dragging on touch devices
+                if(e.type === 'touchmove') e.preventDefault(); 
+                const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                updateSlider(clientX);
+            };
+
+            const endDrag = () => {
+                isDragging = false;
+            };
+
+            // Mouse Events
+            handle.addEventListener('mousedown', startDrag);
+            window.addEventListener('mousemove', doDrag);
+            window.addEventListener('mouseup', endDrag);
+
+            // Touch Events
+            handle.addEventListener('touchstart', startDrag, {passive: true});
+            window.addEventListener('touchmove', doDrag, {passive: false});
+            window.addEventListener('touchend', endDrag);
+        });
+    </script>
+</body></html>
